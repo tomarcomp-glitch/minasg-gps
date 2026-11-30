@@ -2927,14 +2927,14 @@ function itensEmBlocos(L) {
 function itensTabelaSmartPav(L) {
   const h = L.findIndex(l => /^#\s*Ident\.?\s+Produto\b/i.test(l));
   if (h < 0) return [];
-  const rx = /^(\d+)\s+(.+?)\s+(\d+[.,]\d+)\s*×\s*(\d+[.,]\d+)\s*m\s+(\d+)\s+R\$\s*((?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})\s+R\$\s*((?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})$/;
+  const rx = /^(\d+)\s+(?:(.+?)\s+)?(\d+[.,]\d+)\s*×\s*(\d+[.,]\d+)\s*m\s+(\d+)\s+R\$\s*((?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})\s+R\$\s*((?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})$/;
   const out = [];
   for (let i = h + 1; i < L.length; i++) {
     if (/^total\s*:/i.test(L[i])) break;
     const m = L[i].match(rx); if (!m) continue;
     const ant = L[i - 1] && !rx.test(L[i - 1]) && !/^(?:cor\s*:|#\s*ident)/i.test(L[i - 1]) ? L[i - 1] : "";
     const mc = L[i + 1] && L[i + 1].match(/^Cor\s*:\s*(.*?)(?:\s*·\s*Vidro\s*:\s*(.*))?$/i);
-    out.push(montaItem({ nome: (ant + " " + m[2]).trim(), quantidade: Number(m[5]), largura: Math.round(Number(m[3].replace(",", ".")) * 1000), altura: Math.round(Number(m[4].replace(",", ".")) * 1000),
+    out.push(montaItem({ nome: (ant + " " + (m[2] || "")).trim(), quantidade: Number(m[5]), largura: Math.round(Number(m[3].replace(",", ".")) * 1000), altura: Math.round(Number(m[4].replace(",", ".")) * 1000),
       unitario: BRL_NUM(m[6]), total: BRL_NUM(m[7]), cor: mc ? mc[1] : "", vidro: mc && mc[2] ? mc[2] : "" }));
   }
   return out;
