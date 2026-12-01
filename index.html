@@ -196,6 +196,7 @@ td.vd-col-itens{min-width:16rem}td.vd-col-cli{min-width:11rem}
 .vd-total{text-align:right;padding:.5rem .2rem 0;font-size:1rem}
 #vd-editor{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:.75rem}
 @media (max-width:820px){.vd-itens li{flex-wrap:wrap}.vd-bts{width:100%;flex-direction:row;flex-wrap:wrap}.vd-bts button{width:auto}.vd-ud{display:contents}.vd-ud button{flex:none}dialog.vd-cheia{width:100vw;height:100vh;max-height:100vh;border-radius:0}}
+@media print{dialog{display:none!important}main{padding:0}.head .tools{display:none}}
 </style>
 </head>
 <body>
@@ -324,6 +325,7 @@ const Api = (() => {
     if (/(produtos|produto_processos|salvar_produto)/i.test(m) && /(schema cache|does not exist|relation|table|function)/i.test(m)) return "O banco ainda não recebeu a atualização 7. Rode o arquivo kanban_atualizacao_7.sql no Supabase.";
     if (/(venda_anexos|orc_total|registrar_anexo_venda|remover_anexo_venda|salvar_condicoes_venda)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 14. Rode o arquivo kanban_atualizacao_14.sql no Supabase.";
     if (/(vendas|venda_itens|venda_cartoes|salvar_venda|mudar_fase_venda|vendas_andamento)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 12. Rode o arquivo kanban_atualizacao_12.sql no Supabase.";
+    if (/(funcionarios|funcionario_dependentes|salvar_funcionario|mudar_situacao_funcionario)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 16. Rode o arquivo kanban_atualizacao_16.sql no Supabase.";
     if (/duplicate key/i.test(m)) return "Já existe um registro igual.";
     if (/JWT expired|invalid JWT/i.test(m)) return "Sessão expirada. Entre de novo.";
     return m;
@@ -1642,6 +1644,7 @@ function montarShell() {
     <a href="#/kanban" data-rota="kanban">Kanban</a>
     <a href="#/agenda" data-rota="agenda">Agenda</a>
     ${podeVerVendas() ? `<a href="#/vendas" data-rota="vendas">Vendas</a>` : ""}
+    ${podeVerRH() ? `<a href="#/rh" data-rota="rh">Recursos Humanos</a>` : ""}
     <a href="#/conferir" data-rota="conferir">Conferir importados</a>
     ${a ? `<div class="side-grupo">Administração</div><a href="#/lixeira" data-rota="lixeira">Lixeira</a><a href="#/usuarios" data-rota="usuarios">Usuários</a><a href="#/areas" data-rota="areas">Áreas e campos</a><a href="#/cadastros" data-rota="cadastros">Cadastros de produção</a><a href="#/importar" data-rota="importar">Importar do Trello</a><a href="#/backup" data-rota="backup">Backup</a>` : ""}
     <div class="side-fim"><span class="muted">${esc(S.verComo ? S.verComo.nome : S.eu.nome)}</span>${instalado ? "" : `<button type="button" class="small" data-acao="instalar">Instalar no celular</button>`}<button type="button" class="small" data-acao="senha">Trocar senha</button><button type="button" class="small" data-acao="sair">Sair</button></div>
@@ -3163,6 +3166,235 @@ async function tirarAnexo(id) {
 const valorVendaTxt = v => v.orc_total !== null && v.orc_total !== undefined ? `<b>${esc(brl(v.orc_total))}</b><span class="muted" style="display:block;font-size:.8rem">orçamento do software</span>` : valorTotalTxt(itensDaVenda(v.id));
 const clipeTxt = v => { const n = anexosDaVenda(v.id).length; return n ? ` <span class="muted" title="${pl(n, "arquivo anexado", "arquivos anexados")}" aria-label="${pl(n, "arquivo anexado", "arquivos anexados")}">📎${n}</span>` : ""; };
 const verPedidoBtn = c => { const m = podeVerVendas() && String(c.descricao || "").match(/#\/vendas\?pedido=([0-9a-f-]{36})/); return m ? `<button type="button" class="small" data-acao="vd-ver-pedido" data-id="${m[1]}">Ver pedido</button>` : ""; };
+
+/* ===================== RECURSOS HUMANOS: FUNCIONÁRIOS E DETALHES (atualização 16) ===================== */
+const RH_UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"].map(u => [u, u]);
+const RH_OPC = {
+  sexo: [["M", "Masculino"], ["F", "Feminino"]],
+  raca_cor: [["branca", "Branca"], ["preta", "Preta"], ["parda", "Parda"], ["amarela", "Amarela"], ["indigena", "Indígena"], ["nao_informado", "Não informada"]],
+  estado_civil: [["solteiro", "Solteiro(a)"], ["casado", "Casado(a)"], ["divorciado", "Divorciado(a)"], ["separado", "Separado(a)"], ["viuvo", "Viúvo(a)"]],
+  grau_instrucao: [["01", "Analfabeto"], ["02", "Fundamental até o 5º ano incompleto"], ["03", "5º ano completo"], ["04", "6º ao 9º ano"], ["05", "Fundamental completo"], ["06", "Médio incompleto"], ["07", "Médio completo"], ["08", "Superior incompleto"], ["09", "Superior completo"], ["10", "Pós-graduação"], ["11", "Mestrado"], ["12", "Doutorado"]],
+  nacionalidade: [["brasileira", "Brasileira"], ["estrangeira", "Estrangeira"]],
+  categoria: [["101", "Empregado (CLT)"], ["103", "Aprendiz"], ["111", "Intermitente"]],
+  natureza: [["urbana", "Urbana"], ["rural", "Rural"]],
+  tipo_contrato: [["indeterminado", "Prazo indeterminado"], ["experiencia", "Experiência (até 90 dias)"], ["determinado", "Prazo determinado"]],
+  salario_unidade: [["mes", "Por mês"], ["hora", "Por hora"]],
+  aso_resultado: [["apto", "Apto"], ["inapto", "Inapto"]],
+  tipo_conta: [["corrente", "Corrente"], ["poupanca", "Poupança"], ["salario", "Conta salário"]],
+  motivo: [["pedido_demissao", "Pedido de demissão"], ["sem_justa_causa", "Dispensa sem justa causa"], ["justa_causa", "Dispensa por justa causa"], ["fim_contrato", "Fim do contrato"], ["rescisao_antecipada", "Rescisão antecipada"], ["acordo", "Acordo entre as partes"], ["falecimento", "Falecimento"], ["outro", "Outro"]],
+  parentesco: [["conjuge", "Cônjuge"], ["companheiro", "Companheiro(a)"], ["filho", "Filho(a)"], ["enteado", "Enteado(a)"], ["pai_mae", "Pai/Mãe"], ["outro", "Outro"]]
+};
+const RH_SIT = { em_admissao: "Em admissão", ativo: "Ativo", desligado: "Desligado", cancelado: "Admissão cancelada" };
+/* [chave, rótulo, tipo, opções/máx, obrigatório para concluir a admissão] */
+const RH_SECOES = [
+  ["Identificação", [["nome", "Nome completo *", "text", 150], ["nome_social", "Nome social", "text", 150], ["cpf", "CPF *", "text", 14], ["data_nascimento", "Data de nascimento", "date", 0, 1], ["sexo", "Sexo", "sel", "sexo", 1], ["raca_cor", "Raça/cor", "sel", "raca_cor", 1], ["estado_civil", "Estado civil", "sel", "estado_civil"], ["grau_instrucao", "Grau de instrução", "sel", "grau_instrucao", 1], ["nacionalidade", "Nacionalidade", "sel", "nacionalidade", 1], ["pais_nacionalidade", "País de nacionalidade (se estrangeiro)", "text", 60], ["naturalidade", "Naturalidade (cidade/UF)", "text", 120], ["nome_mae", "Nome da mãe", "text", 150], ["nome_pai", "Nome do pai", "text", 150]]],
+  ["Documentos", [["rg_numero", "RG", "text", 20], ["rg_orgao", "Órgão emissor", "text", 20], ["rg_uf", "UF do RG", "uf"], ["rg_emissao", "Emissão do RG", "date"], ["nis", "NIS / PIS / PASEP", "text", 14], ["ctps_numero", "CTPS nº", "text", 20], ["ctps_serie", "CTPS série", "text", 10], ["ctps_uf", "UF da CTPS", "uf"], ["titulo_numero", "Título de eleitor", "text", 20], ["titulo_zona", "Zona", "text", 10], ["titulo_secao", "Seção", "text", 10], ["reservista", "Certificado de reservista", "text", 30], ["cnh_numero", "CNH", "text", 20], ["cnh_categoria", "Categoria da CNH", "text", 5], ["cnh_validade", "Validade da CNH", "date"]]],
+  ["Endereço e contato", [["cep", "CEP", "text", 9, 1], ["logradouro", "Rua/Avenida", "text", 150, 1], ["numero", "Número", "text", 20, 1], ["complemento", "Complemento", "text", 80], ["bairro", "Bairro", "text", 80, 1], ["cidade", "Cidade", "text", 80, 1], ["uf", "UF", "uf", 0, 1], ["telefone", "Telefone", "text", 40], ["email", "E-mail", "text", 120], ["emergencia_nome", "Contato de emergência", "text", 120], ["emergencia_telefone", "Telefone de emergência", "text", 40]]],
+  ["Contrato de trabalho", [["matricula", "Matrícula", "text", 30, 1], ["data_admissao", "Data de admissão", "date", 0, 1], ["categoria", "Categoria", "sel", "categoria", 1], ["natureza", "Natureza da atividade", "sel", "natureza", 1], ["cargo", "Cargo/função", "text", 100, 1], ["cbo", "CBO (6 números)", "text", 7, 1], ["setor", "Setor", "text", 80], ["tipo_contrato", "Tipo de contrato", "sel", "tipo_contrato", 1], ["exp_fim1", "Fim do 1º período de experiência", "date"], ["exp_fim2", "Fim da prorrogação", "date"], ["data_termino", "Término (prazo determinado)", "date"], ["horario", "Horário de trabalho", "text", 300, 1], ["horas_semanais", "Horas semanais", "text", 5], ["salario", "Salário (R$)", "money", 0, 1], ["salario_unidade", "Salário", "sel", "salario_unidade"], ["salario_variavel", "Parte variável do salário", "text", 300], ["data_opcao_fgts", "Data de opção do FGTS", "date", 0, 1], ["sindicato", "Sindicato", "text", 150], ["pcd", "Pessoa com deficiência / reabilitado", "bool"], ["pcd_descricao", "Descrição", "text", 200], ["vale_transporte", "Recebe vale-transporte", "bool"], ["usuario_id", "Usuário no aplicativo", "usr"]]],
+  ["Saúde ocupacional", [["aso_data", "Data do ASO admissional", "date", 0, 1], ["aso_resultado", "Resultado do ASO", "sel", "aso_resultado", 1]]],
+  ["Pagamento", [["banco", "Banco", "text", 80], ["agencia", "Agência", "text", 20], ["conta", "Conta", "text", 30], ["tipo_conta", "Tipo de conta", "sel", "tipo_conta"], ["pix", "Chave PIX", "text", 120], ["observacoes", "Observações", "area", 2000]]]
+];
+const RH_CAMPOS = RH_SECOES.flatMap(s => s[1]);
+const RH = { lista: [], deps: [], aba: pref.ler("rh_aba", "funcionarios"), sit: pref.ler("rh_sit", "todos"), busca: "", sel: pref.ler("rh_sel", null), semSql: false, cache: false, ed: null };
+const salvarRh = () => { pref.gravar("rh_aba", RH.aba); pref.gravar("rh_sit", RH.sit); pref.gravar("rh_sel", RH.sel); };
+const areaRH = () => S.todosQuadros.find(q => q.chave === "rh") || S.quadros.find(q => q.chave === "rh");
+const podeVerRH = () => admin() || S.quadros.some(q => q.chave === "rh");
+const podeEditarRH = () => { const a = areaRH(); return admin() || (!!a && podeEditar(a.id)); };
+const fmtCpf = c => /^\d{11}$/.test(c || "") ? `${c.slice(0, 3)}.${c.slice(3, 6)}.${c.slice(6, 9)}-${c.slice(9)}` : (c || "");
+const fmtCep = c => /^\d{8}$/.test(c || "") ? `${c.slice(0, 5)}-${c.slice(5)}` : (c || "");
+const rotuloOpc = (g, v) => { const o = (RH_OPC[g] || []).find(x => x[0] === v); return o ? o[1] : (v || ""); };
+const msgRH = e => /(funcionarios|funcionario_dependentes|salvar_funcionario|mudar_situacao_funcionario)/.test(e.message) && /(schema cache|does not exist|relation|Could not find)/i.test(e.message) ? "O banco ainda não recebeu a atualização 16. Rode o arquivo kanban_atualizacao_16.sql no Supabase." : e.message;
+
+/* mesma lista de pendências do banco (rh_pendencias) */
+function rhPend(f) {
+  const p = [], v = k => f[k] !== null && f[k] !== undefined && f[k] !== "";
+  RH_CAMPOS.forEach(c => { if (c[4] && !["cep", "logradouro", "numero", "bairro", "cidade", "uf", "aso_data", "aso_resultado"].includes(c[0]) && !v(c[0])) p.push(c[1].replace(/ \*$/, "").replace(/ \(.*\)$/, "")); });
+  if (f.nacionalidade === "estrangeira" && !v("pais_nacionalidade")) p.push("País de nacionalidade");
+  if (!["cep", "logradouro", "numero", "bairro", "cidade", "uf"].every(v)) p.push("Endereço completo");
+  if (f.tipo_contrato === "experiencia" && !v("exp_fim1")) p.push("Fim do 1º período de experiência");
+  if (f.tipo_contrato === "determinado" && !v("data_termino")) p.push("Data de término do contrato");
+  if (!v("aso_data") || f.aso_resultado !== "apto") p.push("ASO admissional (apto)");
+  if (v("data_nascimento") && v("data_admissao")) {
+    const min = f.categoria === "103" ? 14 : 16, n = new Date(f.data_nascimento + "T00:00:00Z"), a = new Date(f.data_admissao + "T00:00:00Z");
+    let idade = a.getUTCFullYear() - n.getUTCFullYear(); if (a.getUTCMonth() < n.getUTCMonth() || (a.getUTCMonth() === n.getUTCMonth() && a.getUTCDate() < n.getUTCDate())) idade--;
+    if (idade < min) p.push("Idade mínima na admissão");
+  }
+  return p;
+}
+const idadeDe = iso => { if (!iso) return ""; const h = hojeBR(); let i = Number(h.slice(0, 4)) - Number(iso.slice(0, 4)); if (h.slice(5) < iso.slice(5)) i--; return i + " anos"; };
+const tempoCasa = f => { if (!f.data_admissao) return ""; const fim = f.situacao === "desligado" && f.desligamento_data ? f.desligamento_data : hojeBR(); if (fim < f.data_admissao) return "ainda não começou"; const d = diasEntre(f.data_admissao, fim); return d < 31 ? pl(d, "dia", "dias") : d < 365 ? pl(Math.floor(d / 30.4), "mês", "meses") : `${pl(Math.floor(d / 365.25), "ano", "anos")}${Math.floor((d % 365.25) / 30.4) ? " e " + pl(Math.floor((d % 365.25) / 30.4), "mês", "meses") : ""}`; };
+const depsDe = id => RH.deps.filter(d => d.funcionario_id === id).sort((a, b) => a.ordem - b.ordem);
+
+async function carregarRH() {
+  try {
+    const [f, d] = await Promise.all([Api.listar("funcionarios", { select: "*", order: "nome.asc,id.asc" }), Api.listar("funcionario_dependentes", { select: "*", order: "funcionario_id.asc,ordem.asc" })]);
+    RH.lista = f; RH.deps = d; RH.semSql = false;
+  } catch (e) {
+    if (!/atualização 16|funcionarios|schema cache|does not exist|relation/i.test(e.message)) throw e;
+    RH.semSql = true; RH.lista = []; RH.deps = [];
+  }
+}
+
+views.rh = async () => {
+  if (!podeVerRH()) return `<div class="vazio">Você não tem acesso a Recursos Humanos. O administrador libera em Usuários › Acessos, na área <b>Recursos Humanos</b>.</div>`;
+  if (RH.cache) RH.cache = false; else await carregarRH();
+  const sub = "Cadastro de funcionários (contratação, documentos e contrato) e a ficha completa de cada um.";
+  if (RH.semSql) return cabecalho("Recursos Humanos", sub) + `<div class="panel vazio">O banco ainda não recebeu a atualização 16. Rode o arquivo <b>kanban_atualizacao_16.sql</b> no Supabase (SQL Editor) e recarregue esta tela.</div>`;
+  const ed = podeEditarRH();
+  if (!["funcionarios", "detalhes"].includes(RH.aba)) RH.aba = "funcionarios";
+  const abas = [["funcionarios", "Funcionários"], ["detalhes", "Detalhes do funcionário"]];
+  const barra = `<div class="panel ag-barra"><div class="seg" role="group" aria-label="Aba">${abas.map(a => `<button type="button" aria-pressed="${RH.aba === a[0]}" data-acao="rh-aba" data-valor="${a[0]}">${a[1]}</button>`).join("")}</div></div>`;
+  const novo = ed && RH.aba === "funcionarios" ? `<button type="button" class="primary" data-acao="rh-novo">Novo funcionário</button>` : "";
+  return cabecalho("Recursos Humanos", sub, `<button type="button" data-acao="rh-atualizar">Atualizar</button>${novo}`) + (ed ? "" : `<div class="banner"><span>Você só tem leitura em Recursos Humanos.</span></div>`) + barra + (RH.aba === "funcionarios" ? rhAbaLista(ed) : rhAbaDetalhes(ed));
+};
+
+function rhAbaLista(ed) {
+  const cont = s => RH.lista.filter(f => f.situacao === s).length;
+  const sits = [["todos", "Todos (sem cancelados)"], ["em_admissao", "Em admissão"], ["ativo", "Ativos"], ["desligado", "Desligados"], ["cancelado", "Cancelados"]];
+  if (!sits.some(s => s[0] === RH.sit)) RH.sit = "todos";
+  const termos = norm(RH.busca).split(/\s+/).filter(Boolean);
+  const lista = RH.lista.filter(f => (RH.sit === "todos" ? f.situacao !== "cancelado" : f.situacao === RH.sit) && (!termos.length || termos.every(t => norm([f.nome, f.nome_social, f.cpf, fmtCpf(f.cpf), f.matricula, f.cargo, f.setor].join(" ")).includes(t))));
+  const seg = `<div class="panel ag-barra"><div class="seg" role="group" aria-label="Situação">${sits.map(s => `<button type="button" aria-pressed="${RH.sit === s[0]}" data-acao="rh-sit" data-valor="${s[0]}">${s[1]}${s[0] === "todos" ? "" : ` <span class="muted">(${cont(s[0])})</span>`}</button>`).join("")}</div>
+    <input type="search" data-rh="busca" value="${esc(RH.busca)}" placeholder="Buscar nome, CPF, matrícula ou cargo…" aria-label="Buscar funcionário" autocomplete="off" style="flex:1;min-width:200px;max-width:360px"></div>`;
+  if (!lista.length) return seg + `<div class="panel vazio">${RH.busca.trim() ? "Nada encontrado nesta busca." : `Nenhum funcionário aqui.${ed ? " Use <b>Novo funcionário</b>." : ""}`}</div>`;
+  const linhas = lista.map(f => {
+    const pend = f.situacao === "em_admissao" ? rhPend(f).length : 0;
+    return `<tr${f.situacao === "cancelado" || f.situacao === "desligado" ? ` style="opacity:.7"` : ""}><td class="n">${esc(f.matricula || "—")}</td><td><b>${esc(f.nome)}</b>${f.nome_social ? `<span class="muted" style="display:block;font-size:.85rem">${esc(f.nome_social)}</span>` : ""}</td><td>${esc(fmtCpf(f.cpf))}</td><td>${esc(f.cargo || "—")}${f.setor ? `<span class="muted" style="display:block;font-size:.85rem">${esc(f.setor)}</span>` : ""}</td><td>${f.data_admissao ? esc(dataBR(f.data_admissao)) : "—"}</td>
+      <td><span class="tag${f.situacao === "ativo" ? " t-receber" : f.situacao === "em_admissao" ? " t-alerta" : f.situacao === "cancelado" ? " t-perigo" : ""}">${esc(RH_SIT[f.situacao])}</span>${pend ? `<span class="muted" style="display:block;font-size:.85rem">${pl(pend, "pendência", "pendências")}</span>` : ""}</td>
+      <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="rh-ver" data-id="${esc(f.id)}">Detalhes</button>${ed && f.situacao !== "cancelado" ? `<button type="button" class="small" data-acao="rh-editar" data-id="${esc(f.id)}">Editar</button>` : ""}</div></td></tr>`;
+  }).join("");
+  return seg + `<div class="panel tabela"><table><thead><tr><th class="n">Matrícula</th><th>Nome</th><th>CPF</th><th>Cargo</th><th>Admissão</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+}
+
+function rhAbaDetalhes(ed) {
+  const f = RH.lista.find(x => x.id === RH.sel);
+  const seletor = `<div class="panel"><div class="field" style="margin:0"><label for="rh-sel">Funcionário</label><select id="rh-sel" data-rh="sel"><option value="">Escolha um funcionário…</option>${RH.lista.map(x => opt(x.id, `${x.nome}${x.matricula ? " · mat. " + x.matricula : ""} (${RH_SIT[x.situacao]})`, RH.sel)).join("")}</select></div></div>`;
+  if (!f) return seletor + `<div class="panel vazio">Escolha um funcionário para ver a ficha.</div>`;
+  const pend = f.situacao === "em_admissao" ? rhPend(f) : [];
+  const fx = (r, v) => v === null || v === undefined || v === "" ? "" : `<div><span class="muted" style="font-size:.82rem;display:block">${esc(r)}</span>${esc(v)}</div>`;
+  const val = (c) => { const v = f[c[0]]; if (v === null || v === undefined || v === "") return ""; if (c[2] === "date") return dataBR(v); if (c[2] === "sel") return rotuloOpc(c[3], v); if (c[2] === "bool") return v ? "Sim" : "Não"; if (c[2] === "money") return brl(v) + (f.salario_unidade === "hora" ? " por hora" : " por mês"); if (c[2] === "usr") return nomeDe(v); if (c[0] === "cpf") return fmtCpf(v); if (c[0] === "cep") return fmtCep(v); return v; };
+  const secoes = RH_SECOES.map(([titulo, campos]) => {
+    const itens = campos.filter(c => c[0] !== "salario_unidade" && !(c[0] === "pcd_descricao" && !f.pcd)).map(c => fx(c[1].replace(/ \*$/, "").replace(/ \(.*\)$/, ""), val(c))).join("");
+    return `<div class="bloco"><h3>${esc(titulo)}</h3>${itens ? `<div class="grade3" style="gap:.6rem">${itens}</div>` : `<span class="muted">Nada preenchido.</span>`}</div>`;
+  }).join("");
+  const ds = depsDe(f.id);
+  const depTab = ds.length ? `<table><thead><tr><th>Nome</th><th>Parentesco</th><th>Nascimento</th><th>CPF</th><th>IR</th><th>Salário-família</th></tr></thead><tbody>${ds.map(d => `<tr><td>${esc(d.nome)}</td><td>${esc(rotuloOpc("parentesco", d.parentesco))}</td><td>${esc(dataBR(d.data_nascimento))} <span class="muted">(${idadeDe(d.data_nascimento)})</span></td><td>${esc(fmtCpf(d.cpf))}</td><td>${d.dep_ir ? "Sim" : "Não"}</td><td>${d.dep_salario_familia ? "Sim" : "Não"}</td></tr>`).join("")}</tbody></table>` : `<span class="muted">Sem dependentes cadastrados.</span>`;
+  const acoes = !ed ? "" : [
+    f.situacao !== "cancelado" ? `<button type="button" data-acao="rh-editar" data-id="${esc(f.id)}">Editar ficha</button>` : "",
+    f.situacao === "em_admissao" ? `<button type="button" class="primary" data-acao="rh-concluir" data-id="${esc(f.id)}"${pend.length ? " disabled" : ""}>Concluir admissão</button><button type="button" class="danger" data-acao="rh-cancelar" data-id="${esc(f.id)}">Cancelar admissão</button>` : "",
+    f.situacao === "ativo" ? `<button type="button" class="danger" data-acao="rh-desligar" data-id="${esc(f.id)}">Registrar desligamento</button>` : "",
+    f.situacao === "desligado" ? `<button type="button" data-acao="rh-desfazer-deslig" data-id="${esc(f.id)}">Desfazer desligamento</button>` : "",
+    f.situacao === "cancelado" ? `<button type="button" data-acao="rh-reabrir" data-id="${esc(f.id)}">Reabrir admissão</button>` : ""
+  ].join("");
+  const resumo = [f.cargo, f.setor, f.situacao === "ativo" || f.situacao === "desligado" ? "tempo de casa: " + tempoCasa(f) : "", f.data_nascimento ? idadeDe(f.data_nascimento) : ""].filter(Boolean).join(" · ");
+  const venc = f.situacao === "ativo" && f.tipo_contrato === "experiencia" ? [f.exp_fim1, f.exp_fim2].filter(Boolean).map(d => ({ d, dias: diasEntre(hojeBR(), d) })).filter(x => x.dias >= 0).slice(0, 1).map(x => `Experiência vence em ${dataBR(x.d)} (${x.dias === 0 ? "hoje" : pl(x.dias, "dia", "dias")}).`)[0] : "";
+  const desl = f.situacao === "desligado" ? `<div class="banner"><span>Desligado em ${esc(dataBR(f.desligamento_data))} — ${esc(rotuloOpc("motivo", f.desligamento_motivo))}${f.aviso_previo_data ? `. Aviso prévio em ${esc(dataBR(f.aviso_previo_data))}` : ""}${f.desligamento_obs ? `. ${esc(f.desligamento_obs)}` : ""}</span></div>` : f.situacao === "cancelado" ? `<div class="banner"><span>Admissão cancelada: ${esc(f.cancelamento_motivo || "")}</span></div>` : "";
+  return seletor + `<div class="panel"><div style="display:flex;gap:.75rem;justify-content:space-between;flex-wrap:wrap;align-items:flex-start"><div><h2 style="font-size:1.25rem;margin:0">${esc(f.nome)} <span class="tag${f.situacao === "ativo" ? " t-receber" : f.situacao === "em_admissao" ? " t-alerta" : f.situacao === "cancelado" ? " t-perigo" : ""}">${esc(RH_SIT[f.situacao])}</span></h2><p class="muted" style="margin:.2rem 0 0">${esc(resumo)}${f.matricula ? ` · matrícula ${esc(f.matricula)}` : ""}</p></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" data-acao="rh-imprimir">Imprimir ficha</button>${acoes}</div></div>
+    ${venc ? `<div class="banner" style="margin-top:.75rem"><span>${esc(venc)}</span></div>` : ""}${desl}
+    ${pend.length ? `<div class="banner" style="margin-top:.75rem;display:block"><b>Falta para concluir a admissão (${pend.length}):</b> ${esc(pend.join("; "))}.</div>` : ""}
+    ${secoes}<div class="bloco"><h3>Dependentes (${ds.length})</h3><div class="tabela">${depTab}</div></div>
+    <p class="muted" style="margin:.9rem 0 0;font-size:.85rem">Cadastro criado por ${esc(nomeDe(f.criado_por))} em ${esc(horaBR(f.criado_em))}. Última alteração por ${esc(nomeDe(f.atualizado_por))} em ${esc(horaBR(f.atualizado_em))}.</p></div>`;
+}
+
+/* ---- formulário ---- */
+function rhCampoHtml(c, f) {
+  const [k, rot, tipo, extra] = c, v = f[k] ?? "", id = "rh-" + k, rotulo = esc(rot) + (c[4] ? ` <span class="muted" title="Obrigatório para concluir a admissão">(obrig.)</span>` : "");
+  if (tipo === "bool") return `<div class="field"><label class="inline"><input type="checkbox" id="${id}" ${f[k] ? "checked" : ""}> ${esc(rot)}</label></div>`;
+  let ctl;
+  if (tipo === "sel" || tipo === "uf" || tipo === "usr") {
+    const ops = tipo === "uf" ? RH_UFS : tipo === "usr" ? S.usuarios.filter(u => u.ativo).map(u => [u.id, `${u.nome} (${u.usuario})`]) : RH_OPC[extra];
+    ctl = `<select id="${id}"><option value="">—</option>${ops.map(o => opt(o[0], o[1], v)).join("")}</select>`;
+  } else if (tipo === "area") ctl = `<textarea id="${id}" rows="3" maxlength="${extra}">${esc(v)}</textarea>`;
+  else if (tipo === "date") ctl = `<input id="${id}" type="date" value="${esc(v)}">`;
+  else if (tipo === "money") ctl = `<input id="${id}" type="text" inputmode="decimal" maxlength="20" value="${esc(v === "" ? "" : valorTxt(v))}" placeholder="Ex.: 2.500,00" autocomplete="off">`;
+  else ctl = `<input id="${id}" type="text" maxlength="${extra || 100}" value="${esc(k === "cpf" ? fmtCpf(v) : k === "cep" ? fmtCep(v) : v)}" autocomplete="off"${k === "cpf" || k === "nis" || k === "cep" || k === "cbo" ? ` inputmode="numeric"` : ""}>`;
+  return `<div class="field"><label for="${id}">${rotulo}</label>${ctl}</div>`;
+}
+function rhDepHtml(d, i) {
+  return `<div class="rh-dep panel" style="background:var(--bg);margin-bottom:.6rem"><div class="grade3"><div class="field"><label>Nome *</label><input type="text" data-d="nome" maxlength="150" value="${esc(d.nome || "")}"></div>
+    <div class="field"><label>Parentesco *</label><select data-d="parentesco"><option value="">—</option>${RH_OPC.parentesco.map(o => opt(o[0], o[1], d.parentesco)).join("")}</select></div>
+    <div class="field"><label>Nascimento *</label><input type="date" data-d="data_nascimento" value="${esc(d.data_nascimento || "")}"></div></div>
+    <div class="grade3"><div class="field"><label>CPF</label><input type="text" data-d="cpf" inputmode="numeric" maxlength="14" value="${esc(fmtCpf(d.cpf || ""))}"></div>
+    <div class="field"><label class="inline" style="margin-top:1.6rem"><input type="checkbox" data-d="dep_ir" ${d.dep_ir ? "checked" : ""}> Dependente no IR</label></div>
+    <div class="field"><label class="inline" style="margin-top:1.6rem"><input type="checkbox" data-d="dep_salario_familia" ${d.dep_salario_familia ? "checked" : ""}> Salário-família</label></div></div>
+    <button type="button" class="small danger" data-acao="rh-dep-tirar" data-i="${i}">Tirar dependente</button></div>`;
+}
+function rhLerForm() {
+  const dados = {};
+  RH_CAMPOS.forEach(c => { const el = $("#rh-" + c[0]); if (!el) return; dados[c[0]] = c[2] === "bool" ? el.checked : c[2] === "money" ? lerValor(el.value) : el.value.trim(); });
+  const deps = $$(".rh-dep").map(r => { const o = {}; $$("[data-d]", r).forEach(el => { o[el.dataset.d] = el.type === "checkbox" ? el.checked : el.value.trim(); }); return o; });
+  return { dados, deps };
+}
+function rhDesenharForm(f, deps, versao) {
+  RH.ed = { id: f.id || null, versao, f, deps };
+  const novo = !f.id;
+  abrir(`<form id="f-rh" novalidate><div class="barra-cartao"><h2>${novo ? "Novo funcionário" : "Editar: " + esc(f.nome)}</h2><div class="acoes"><button type="button" data-acao="rh-fechar">Cancelar</button><button type="submit" class="primary">Salvar</button></div></div>
+    <p class="muted" style="margin:0 0 .75rem;font-size:.9rem">${novo ? "O cadastro nasce <b>Em admissão</b> e pode ser gravado incompleto: só nome e CPF são exigidos. " : ""}Os campos marcados com <b>(obrig.)</b> precisam estar preenchidos para concluir a admissão.</p>
+    ${RH_SECOES.map(([t, cs]) => `<div class="bloco"><h3>${esc(t)}</h3><div class="grade3">${cs.map(c => rhCampoHtml(c, f)).join("")}</div></div>`).join("")}
+    <div class="bloco"><h3>Dependentes</h3><div id="rh-deps">${deps.map(rhDepHtml).join("") || `<span class="muted">Nenhum dependente.</span>`}</div><button type="button" data-acao="rh-dep-add">Adicionar dependente</button></div>
+    <div class="erro-campo" id="e-rh" role="alert"></div></form>`, true);
+  dlg.classList.add("vd-cheia");
+  $("#f-rh").onsubmit = ev => { ev.preventDefault(); rhSalvar(); };
+  if (novo) $("#rh-nome").focus();
+}
+async function rhSalvar() {
+  const er = $("#e-rh"); er.textContent = "";
+  const { dados, deps } = rhLerForm();
+  if (Number.isNaN(dados.salario)) { er.textContent = "Salário inválido. Use o formato 2.500,00."; $("#rh-salario").focus(); return; }
+  if (dados.nome.length < 3) { er.textContent = "Escreva o nome completo."; $("#rh-nome").focus(); return; }
+  if (!dados.cpf) { er.textContent = "Informe o CPF."; $("#rh-cpf").focus(); return; }
+  const bts = $$("#f-rh .barra-cartao button"); bts.forEach(b => { b.disabled = true; });
+  try {
+    const id = await Api.rpc("salvar_funcionario", { p_id: RH.ed.id, p_dados: dados, p_dependentes: deps, p_versao: RH.ed.versao });
+    RH.sel = id; salvarRh(); RH.ed = null; fechar(); aviso("Ficha salva."); await carregarRH(); RH.cache = true; render();
+  } catch (e) { er.textContent = msgRH(e); bts.forEach(b => { b.disabled = false; }); }
+}
+async function rhMudar(id, sit, info, ok) {
+  const f = RH.lista.find(x => x.id === id); if (!f) return false;
+  try { await Api.rpc("mudar_situacao_funcionario", { p_id: id, p_situacao: sit, p_info: info || {}, p_versao: f.versao }); aviso(ok); await carregarRH(); RH.cache = true; render(); return true; }
+  catch (e) { aviso(msgRH(e), "erro"); return false; }
+}
+function rhDesligar(id) {
+  const f = RH.lista.find(x => x.id === id); if (!f) return;
+  abrir2(`<form id="f-desl" novalidate><h2>Registrar desligamento — ${esc(f.nome)}</h2>
+    <div class="field"><label for="dl-data">Data do desligamento *</label><input id="dl-data" type="date" value="${hojeBR()}"></div>
+    <div class="field"><label for="dl-mot">Motivo *</label><select id="dl-mot"><option value="">—</option>${RH_OPC.motivo.map(o => opt(o[0], o[1], "")).join("")}</select></div>
+    <div class="field"><label for="dl-av">Data do aviso prévio</label><input id="dl-av" type="date"></div>
+    <div class="field"><label for="dl-obs">Observação</label><textarea id="dl-obs" rows="2" maxlength="1000"></textarea></div>
+    <div class="erro-campo" id="e-dl" role="alert"></div>
+    <div class="rodape-dialogo"><button type="button" id="dl-nao">Cancelar</button><button type="submit" class="primary">Registrar desligamento</button></div></form>`);
+  $("#dl-nao").onclick = fechar2;
+  $("#f-desl").onsubmit = async ev => {
+    ev.preventDefault();
+    if (!$("#dl-data").value || !$("#dl-mot").value) { $("#e-dl").textContent = "Informe a data e o motivo."; return; }
+    try { await Api.rpc("mudar_situacao_funcionario", { p_id: id, p_situacao: "desligado", p_info: { data: $("#dl-data").value, motivo: $("#dl-mot").value, aviso_previo: $("#dl-av").value || null, obs: $("#dl-obs").value.trim() || null }, p_versao: f.versao }); fechar2(); aviso("Desligamento registrado."); await carregarRH(); RH.cache = true; render(); }
+    catch (e) { $("#e-dl").textContent = msgRH(e); }
+  };
+}
+
+document.addEventListener("click", async ev => {
+  const el = ev.target.closest('[data-acao^="rh-"]'); if (!el) return;
+  const a = el.dataset.acao, id = el.dataset.id;
+  if (a === "rh-aba") { RH.aba = el.dataset.valor; salvarRh(); RH.cache = true; render(); }
+  else if (a === "rh-sit") { RH.sit = el.dataset.valor; salvarRh(); RH.cache = true; render(); }
+  else if (a === "rh-atualizar") { try { await carregarRH(); RH.cache = true; await render(); aviso("Atualizado."); } catch (e) { erro(e); } }
+  else if (a === "rh-novo") rhDesenharForm({}, [], null);
+  else if (a === "rh-ver") { RH.sel = id; RH.aba = "detalhes"; salvarRh(); RH.cache = true; render(); }
+  else if (a === "rh-editar") { const f = RH.lista.find(x => x.id === id); if (f) rhDesenharForm(f, depsDe(id), f.versao); }
+  else if (a === "rh-fechar") { if (await confirmar("Fechar sem salvar? O que você digitou será perdido.", "Fechar sem salvar")) { RH.ed = null; fechar(); } }
+  else if (a === "rh-dep-add") { const { dados, deps } = rhLerForm(); if (deps.length >= 30) { aviso("Máximo de 30 dependentes.", "erro"); return; } rhDesenharForm({ ...RH.ed.f, ...dados, id: RH.ed.id }, [...deps, {}], RH.ed.versao); }
+  else if (a === "rh-dep-tirar") { const { dados, deps } = rhLerForm(); deps.splice(Number(el.dataset.i), 1); rhDesenharForm({ ...RH.ed.f, ...dados, id: RH.ed.id }, deps, RH.ed.versao); }
+  else if (a === "rh-concluir") { const f = RH.lista.find(x => x.id === id); if (f && await confirmar(`Concluir a admissão de ${f.nome}? Ele passa para Ativo e a matrícula ${f.matricula} fica registrada.`, "Concluir admissão", false)) rhMudar(id, "ativo", {}, "Admissão concluída."); }
+  else if (a === "rh-cancelar") { const m = await pedirTexto("Cancelar admissão", "Motivo (ex.: candidato desistiu)", "Cancelar admissão"); if (m !== null) rhMudar(id, "cancelado", { motivo: m }, "Admissão cancelada."); }
+  else if (a === "rh-reabrir") rhMudar(id, "em_admissao", {}, "Admissão reaberta.");
+  else if (a === "rh-desligar") rhDesligar(id);
+  else if (a === "rh-desfazer-deslig") { if (await confirmar("Desfazer o desligamento? Use só se foi lançado por engano.", "Desfazer desligamento")) rhMudar(id, "ativo", {}, "Desligamento desfeito."); }
+  else if (a === "rh-imprimir") window.print();
+});
+document.addEventListener("input", ev => { const t = ev.target; if (t.dataset && t.dataset.rh === "busca") { RH.busca = t.value; clearTimeout(rhTBusca); rhTBusca = setTimeout(() => { RH.cache = true; render(); }, 250); } });
+let rhTBusca = null;
+document.addEventListener("change", ev => { const t = ev.target; if (t.dataset && t.dataset.rh === "sel") { RH.sel = t.value || null; salvarRh(); RH.cache = true; render(); } });
+dlg.addEventListener("close", () => { setTimeout(() => { if (RH.ed && !dlg.open) RH.ed = null; }, 0); });
 
 /* ===================== INSTALAÇÃO NO CELULAR (PWA) ===================== */
 let promptInstalar = null;
