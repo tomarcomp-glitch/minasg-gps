@@ -2528,9 +2528,10 @@ function abrirMenuOrc(botao) {
   const jaAberto = botao.getAttribute("aria-expanded") === "true";
   fecharMenuOrc();
   const v = VD.vendas.find(x => x.id === botao.dataset.id); if (jaAberto || !v) return;
-  const item = (acao, texto) => `<button type="button" role="menuitem" data-acao="${acao}" data-id="${esc(v.id)}">${texto}</button>`;
+  const item = (acao, texto, id = v.id) => `<button type="button" role="menuitem" data-acao="${acao}" data-id="${esc(id)}">${texto}</button>`;
   const m = document.createElement("div"); m.id = "vd-menu"; m.className = "vd-menu"; m.setAttribute("role", "menu");
-  m.innerHTML = podeEditarVendas() && v.fase === "orcamento" ? item("vd-transformar", "Transformar em Pedido") + item("vd-abrir", "Editar") + item("vd-cancelar-lista", "Cancelar") : item("vd-abrir", "Abrir");
+  const card = FVD.aba === "pedidos" ? cardDoPedido(v) : null;
+  m.innerHTML = FVD.aba === "pedidos" ? item("vd-abrir", podeEditarVendas() && v.fase === "pedido" ? "Editar" : "Abrir") + (card ? item("vd-card", "Ver card", card.cartao_id) : "") : podeEditarVendas() && v.fase === "orcamento" ? item("vd-transformar", "Transformar em Pedido") + item("vd-abrir", "Editar") + item("vd-cancelar-lista", "Cancelar") : item("vd-abrir", "Abrir");
   document.body.appendChild(m);
   const r = botao.getBoundingClientRect();
   m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
@@ -2560,25 +2561,22 @@ function tabelaOrcamentos(ed) {
 }
 const FASES_PEDIDO = ["pedido", ...ETAPAS_ENTREGA];
 function statusPedido(v) {
-  const detalhe = t => `<span class="muted" style="display:block;font-size:.85rem">${t}</span>`;
   const tag = (nome, cls) => `<span class="tag${cls}">${nome}</span>`;
-  if (v.fase === "a_entregar") return tag("Agendar Entrega", " t-alerta") + (v.pronto_em ? detalhe("pronto em " + esc(horaBR(v.pronto_em))) : "");
-  if (v.fase === "entregando") return tag("Entrega Agendada", " t-alerta") + (v.saiu_em ? detalhe("saiu em " + esc(horaBR(v.saiu_em))) : "");
-  if (v.fase === "entregue") return tag("Entregue", " t-receber") + (v.entregue_em ? detalhe("em " + esc(horaBR(v.entregue_em))) : "");
-  const cs = cardsDaVenda(v.id, "producao").filter(c => !c.excluido);
-  const nome = cs.some(c => c.status === "em_andamento" || c.status === "concluido") ? "Em Produção" : "A Produzir";
-  const info = !cs.length ? "sem card" : cs.length === 1 ? `card: ${esc(STATUS[cs[0].status] || cs[0].status)}` : `${cs.filter(c => c.status === "concluido").length} de ${cs.length} cards concluídos`;
-  return tag(nome, nome === "Em Produção" ? " t-alerta" : "") + detalhe(info);
+  if (v.fase === "a_entregar") return tag("Agendar Entrega", " t-alerta");
+  if (v.fase === "entregando") return tag("Entrega Agendada", " t-alerta");
+  if (v.fase === "entregue") return tag("Entregue", " t-receber");
+  const emProducao = cardsDaVenda(v.id, "producao").some(c => !c.excluido && (c.status === "em_andamento" || c.status === "concluido"));
+  return emProducao ? tag("Em Produção", " t-alerta") : tag("A Produzir", "");
 }
+const cardDoPedido = v => cardsDaVenda(v.id, "producao").find(x => !x.excluido && S.quadros.some(q => q.nome === x.area));
 function tabelaPedidos() {
   const lista = VD.vendas.filter(v => FASES_PEDIDO.includes(v.fase) && casaBusca(v)).sort((a, b) => b.numero_pedido - a.numero_pedido);
   if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : "Nenhum pedido ainda."}</div>`;
-  const linhas = lista.map(v => {
-    const c = cardsDaVenda(v.id, "producao").find(x => !x.excluido && S.quadros.some(q => q.nome === x.area));
-    return `<tr><td class="n"><b>${esc(v.numero_pedido)}</b>${v.numero_orcamento ? `<span class="muted" style="display:block;font-size:.8rem">orç. ${esc(v.numero_orcamento)}</span>` : ""}</td><td class="vd-col-cli">${clienteCel(v)}</td><td class="n">${valorVendaTxt(v)}</td><td>${statusPedido(v)}</td><td>${quemQuando(v.pedido_em, v.pedido_por)}</td>
-      <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="vd-abrir" data-id="${esc(v.id)}">Abrir</button>${c ? `<button type="button" class="small" data-acao="vd-card" data-id="${esc(c.cartao_id)}">Ver card</button>` : ""}</div></td></tr>`;
-  }).join("");
-  return `<div class="panel tabela"><table><thead><tr><th class="n">Pedido</th><th>Cliente</th><th class="n">Valor</th><th>Status</th><th>Criado</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+  const linhas = lista.map(v => `<tr class="vd-linha">
+    <td style="white-space:nowrap">${v.pedido_em ? esc(dataOrc(v.pedido_em)) : "—"}</td><td class="n"><b>${esc(v.numero_pedido)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n" style="white-space:nowrap">${valorLinhaTxt(v)}</td>
+    <td style="white-space:nowrap">${statusPedido(v)}</td>
+    <td style="text-align:right"><button type="button" class="vd-redondo" data-acao="vd-menu" data-id="${esc(v.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Opções do pedido ${esc(v.numero_pedido)}" title="Opções"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></td></tr>`).join("");
+  return `<div class="panel tabela"><table><thead><tr><th>Data</th><th class="n">Pedido</th><th>Cliente</th><th class="n">Valor</th><th>Status</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
     <p class="muted" style="margin:.75rem 0 0">Histórico de todos os pedidos. Quando todos os cards de produção estiverem Concluídos, o pedido passa sozinho para Agendar Entrega.</p></div>`;
 }
 function tabelaEntrega(ed) {
