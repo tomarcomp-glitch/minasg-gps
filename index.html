@@ -106,6 +106,7 @@ label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;ma
 .kcard .kabrir{display:block;width:100%;text-align:left;border:0;background:transparent;padding:0;min-height:0;font-weight:600}
 .kcard .kmeta{display:flex;justify-content:space-between;gap:.4rem;align-items:center;margin-top:.25rem;font-size:.85rem;color:var(--muted)}
 .tabela{overflow-x:auto}
+.tabela tr.vd-linha td{vertical-align:middle}
 .vd-redondo{width:2.4rem;height:2.4rem;min-width:2.4rem;min-height:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .vd-menu{position:fixed;z-index:60;min-width:200px;display:flex;flex-direction:column;padding:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .vd-menu button{border:0;background:transparent;color:var(--text);text-align:left;padding:.55rem .75rem}
@@ -2514,6 +2515,11 @@ views.vendas = async () => {
 };
 
 const dataOrc = iso => new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "2-digit" });
+const valorLinhaTxt = v => {
+  if (v.orc_total !== null && v.orc_total !== undefined) return `<b>${esc(brl(v.orc_total))}</b>`;
+  const t = totalItens(itensDaVenda(v.id));
+  return t.n && t.algum ? `<b>${esc(brl(t.total))}</b>` : `<span class="muted">sem valor</span>`;
+};
 function fecharMenuOrc() {
   const m = $("#vd-menu"); if (!m) return;
   m.remove(); $$('[data-acao="vd-menu"][aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false"));
@@ -2546,8 +2552,8 @@ function tabelaOrcamentos(ed) {
   const fases = FVD.todos ? ["orcamento", "cancelado", "pedido", "a_entregar", "entregando", "entregue"] : ["orcamento"];
   const lista = VD.vendas.filter(v => v.numero_orcamento && fases.includes(v.fase) && casaBusca(v)).sort((a, b) => b.numero_orcamento - a.numero_orcamento);
   if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : `Nenhum orçamento em aberto.${ed ? " Use <b>Novo orçamento</b>." : ""}`}</div>`;
-  const linhas = lista.map(v => `<tr${v.fase === "cancelado" ? ` style="opacity:.6"` : ""}>
-    <td style="white-space:nowrap">${v.criado_em ? esc(dataOrc(v.criado_em)) : "—"}</td><td class="n"><b>${esc(v.numero_orcamento)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n">${valorVendaTxt(v)}</td>
+  const linhas = lista.map(v => `<tr class="vd-linha"${v.fase === "cancelado" ? ` style="opacity:.6"` : ""}>
+    <td style="white-space:nowrap">${v.criado_em ? esc(dataOrc(v.criado_em)) : "—"}</td><td class="n"><b>${esc(v.numero_orcamento)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n" style="white-space:nowrap">${valorLinhaTxt(v)}</td>
     <td>${v.fase === "orcamento" ? `<span class="tag">Em aberto</span>` : v.fase === "cancelado" ? `<span class="tag t-perigo">Cancelado</span>` : `<span class="tag t-receber">Virou pedido ${esc(v.numero_pedido)}</span>`}</td>
     <td style="text-align:right"><button type="button" class="vd-redondo" data-acao="vd-menu" data-id="${esc(v.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Opções do orçamento ${esc(v.numero_orcamento)}" title="Opções"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></td></tr>`).join("");
   return `<div class="panel tabela"><table><thead><tr><th>Data</th><th class="n">Nº</th><th>Cliente</th><th class="n">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
