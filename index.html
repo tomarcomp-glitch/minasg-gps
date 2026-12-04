@@ -106,6 +106,10 @@ label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;ma
 .kcard .kabrir{display:block;width:100%;text-align:left;border:0;background:transparent;padding:0;min-height:0;font-weight:600}
 .kcard .kmeta{display:flex;justify-content:space-between;gap:.4rem;align-items:center;margin-top:.25rem;font-size:.85rem;color:var(--muted)}
 .tabela{overflow-x:auto}
+.vd-redondo{width:2.4rem;height:2.4rem;min-width:2.4rem;min-height:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.vd-menu{position:fixed;z-index:60;min-width:200px;display:flex;flex-direction:column;padding:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.vd-menu button{border:0;background:transparent;color:var(--text);text-align:left;padding:.55rem .75rem}
+.vd-menu button:hover,.vd-menu button:focus-visible{background:var(--accent-soft)}
 table{border-collapse:collapse;width:100%}
 th,td{padding:.45rem .55rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -2509,15 +2513,44 @@ views.vendas = async () => {
   return cabecalho("Vendas", sub, `<button type="button" data-acao="vd-atualizar">Atualizar</button>${novo}`) + (ed ? "" : `<div class="banner"><span>Você só tem leitura em Vendas.</span></div>`) + barra + corpo;
 };
 
+const dataOrc = iso => new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "2-digit" });
+function fecharMenuOrc() {
+  const m = $("#vd-menu"); if (!m) return;
+  m.remove(); $$('[data-acao="vd-menu"][aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false"));
+}
+function abrirMenuOrc(botao) {
+  const jaAberto = botao.getAttribute("aria-expanded") === "true";
+  fecharMenuOrc();
+  const v = VD.vendas.find(x => x.id === botao.dataset.id); if (jaAberto || !v) return;
+  const item = (acao, texto) => `<button type="button" role="menuitem" data-acao="${acao}" data-id="${esc(v.id)}">${texto}</button>`;
+  const m = document.createElement("div"); m.id = "vd-menu"; m.className = "vd-menu"; m.setAttribute("role", "menu");
+  m.innerHTML = podeEditarVendas() && v.fase === "orcamento" ? item("vd-transformar", "Transformar em Pedido") + item("vd-abrir", "Editar") + item("vd-cancelar-lista", "Cancelar") : item("vd-abrir", "Abrir");
+  document.body.appendChild(m);
+  const r = botao.getBoundingClientRect();
+  m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
+  m.style.top = (r.bottom + 4 + m.offsetHeight > innerHeight ? r.top - m.offsetHeight - 4 : r.bottom + 4) + "px";
+  botao.setAttribute("aria-expanded", "true"); m.firstElementChild.focus();
+}
+async function cancelarOrcDaLista(id) {
+  const v = VD.vendas.find(x => x.id === id); if (!v) return;
+  if (!(await confirmar(`Cancelar o orçamento nº ${v.numero_orcamento} (${v.cliente})? Ele sai da lista (marque "Mostrar cancelados" para ver) e pode ser reaberto depois.`, "Cancelar orçamento"))) return;
+  if (await mudarFaseVenda(id, "cancelado")) aviso("Orçamento cancelado.");
+  await carregarVendas(); VD.cache = true; render();
+}
+document.addEventListener("click", ev => { if (!ev.target.closest('#vd-menu, [data-acao="vd-menu"]')) fecharMenuOrc(); }, true);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && $("#vd-menu")) { const b = $('[data-acao="vd-menu"][aria-expanded="true"]'); fecharMenuOrc(); if (b) b.focus(); } });
+window.addEventListener("scroll", fecharMenuOrc, true);
+window.addEventListener("resize", fecharMenuOrc);
+window.addEventListener("hashchange", fecharMenuOrc);
 function tabelaOrcamentos(ed) {
   const fases = FVD.todos ? ["orcamento", "cancelado", "pedido", "a_entregar", "entregando", "entregue"] : ["orcamento"];
   const lista = VD.vendas.filter(v => v.numero_orcamento && fases.includes(v.fase) && casaBusca(v)).sort((a, b) => b.numero_orcamento - a.numero_orcamento);
   if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : `Nenhum orçamento em aberto.${ed ? " Use <b>Novo orçamento</b>." : ""}`}</div>`;
   const linhas = lista.map(v => `<tr${v.fase === "cancelado" ? ` style="opacity:.6"` : ""}>
-    <td class="n"><b>${esc(v.numero_orcamento)}</b></td><td class="vd-col-cli">${clienteCel(v)}</td><td class="n">${valorVendaTxt(v)}</td><td>${quemQuando(v.criado_em, v.criado_por)}</td>
+    <td style="white-space:nowrap">${v.criado_em ? esc(dataOrc(v.criado_em)) : "—"}</td><td class="n"><b>${esc(v.numero_orcamento)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n">${valorVendaTxt(v)}</td>
     <td>${v.fase === "orcamento" ? `<span class="tag">Em aberto</span>` : v.fase === "cancelado" ? `<span class="tag t-perigo">Cancelado</span>` : `<span class="tag t-receber">Virou pedido ${esc(v.numero_pedido)}</span>`}</td>
-    <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="vd-abrir" data-id="${esc(v.id)}">Abrir</button>${ed && v.fase === "orcamento" ? `<button type="button" class="small primary" data-acao="vd-transformar" data-id="${esc(v.id)}">Transformar em Pedido</button>` : ""}</div></td></tr>`).join("");
-  return `<div class="panel tabela"><table><thead><tr><th class="n">Nº</th><th>Cliente</th><th class="n">Valor</th><th>Criado</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+    <td style="text-align:right"><button type="button" class="vd-redondo" data-acao="vd-menu" data-id="${esc(v.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Opções do orçamento ${esc(v.numero_orcamento)}" title="Opções"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></td></tr>`).join("");
+  return `<div class="panel tabela"><table><thead><tr><th>Data</th><th class="n">Nº</th><th>Cliente</th><th class="n">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 const FASES_PEDIDO = ["pedido", ...ETAPAS_ENTREGA];
 function statusPedido(v) {
@@ -2746,7 +2779,10 @@ dlg.addEventListener("close", () => { setTimeout(() => { if (VE && !dlg.open) VE
 document.addEventListener("click", async ev => {
   const el = ev.target.closest('[data-acao^="vd-"]'); if (!el) return;
   const a = el.dataset.acao, id = el.dataset.id;
-  if (a === "vd-aba") { FVD.aba = el.dataset.valor; salvarFvd(); VD.cache = true; render(); }
+  if (a === "vd-menu") return abrirMenuOrc(el);
+  fecharMenuOrc();
+  if (a === "vd-cancelar-lista") cancelarOrcDaLista(id);
+  else if (a === "vd-aba") { FVD.aba = el.dataset.valor; salvarFvd(); VD.cache = true; render(); }
   else if (a === "vd-entrega") { FVD.entrega = el.dataset.valor; salvarFvd(); VD.cache = true; render(); }
   else if (a === "vd-atualizar") { try { await carregarVendas(); VD.cache = true; await render(); aviso("Atualizado."); } catch (e) { erro(e); } }
   else if (a === "vd-novo") abrirVenda(null, el.dataset.fase);
