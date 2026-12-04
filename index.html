@@ -2431,9 +2431,9 @@ document.addEventListener("change", async ev => {
 /* ===================== VENDAS: ORÇAMENTO, PEDIDO E ENTREGA ===================== */
 const FASES_VENDA = { orcamento: "Orçamento", cancelado: "Cancelado", pedido: "Pedido", a_entregar: "A entregar", entregando: "Entregando", entregue: "Entregue" };
 const ETAPAS_ENTREGA = ["a_entregar", "entregando", "entregue"];
-const FVD = { aba: "orcamentos", entrega: "a_entregar", todos: false, busca: "", ...pref.ler("vendas", {}) };
+const FVD = { aba: "orcamentos", entrega: "a_entregar", stOrc: "orcamento", stPed: "todos", busca: "", ...pref.ler("vendas", {}) };
 FVD.busca = "";
-const salvarFvd = () => pref.gravar("vendas", { aba: FVD.aba, entrega: FVD.entrega, todos: FVD.todos });
+const salvarFvd = () => pref.gravar("vendas", { aba: FVD.aba, entrega: FVD.entrega, stOrc: FVD.stOrc, stPed: FVD.stPed });
 const VD = { vendas: [], itens: [], and: [], anexos: [], semAnx: false, pdfjs: null, semSql: false, produtos: null, desenhos: null, carregadoEm: 0, cache: false };
 const areaVendas = () => S.todosQuadros.find(q => q.chave === "vendas") || S.quadros.find(q => q.chave === "vendas");
 const podeVerVendas = () => admin() || S.quadros.some(q => q.chave === "vendas");
@@ -2509,7 +2509,7 @@ views.vendas = async () => {
   const abas = [["orcamentos", "Orçamentos"], ["pedidos", "Pedidos"], ["entrega", "Entrega"]];
   const barra = `<div class="panel ag-barra"><div class="seg" role="group" aria-label="Etapa">${abas.map(a => `<button type="button" aria-pressed="${FVD.aba === a[0]}" data-acao="vd-aba" data-valor="${a[0]}">${a[1]} <span class="muted">(${n[a[0]]})</span></button>`).join("")}</div>
     <input id="vd-busca" type="search" data-vd="busca" value="${esc(FVD.busca)}" placeholder="Buscar nº, cliente, obra ou produto…" aria-label="Buscar nº, cliente, obra ou produto" autocomplete="off" style="flex:1;min-width:200px;max-width:360px">
-    ${FVD.aba === "orcamentos" ? `<label class="inline"><input type="checkbox" data-vd="todos" ${FVD.todos ? "checked" : ""}> Mostrar cancelados e os que viraram pedido</label>` : ""}</div>`;
+    ${filtroStatusVd()}</div>`;
   const corpo = FVD.aba === "orcamentos" ? tabelaOrcamentos(ed) : FVD.aba === "pedidos" ? tabelaPedidos() : tabelaEntrega(ed);
   return cabecalho("Vendas", sub, `<button type="button" data-acao="vd-atualizar">Atualizar</button>${novo}`) + (ed ? "" : `<div class="banner"><span>Você só tem leitura em Vendas.</span></div>`) + barra + corpo;
 };
@@ -2532,6 +2532,11 @@ function abrirMenuOrc(botao) {
   const m = document.createElement("div"); m.id = "vd-menu"; m.className = "vd-menu"; m.setAttribute("role", "menu");
   const card = FVD.aba === "pedidos" ? cardDoPedido(v) : null;
   m.innerHTML = FVD.aba === "pedidos" ? item("vd-abrir", podeEditarVendas() && v.fase === "pedido" ? "Editar" : "Abrir") + (card ? item("vd-card", "Ver card", card.cartao_id) : "") : podeEditarVendas() && v.fase === "orcamento" ? item("vd-transformar", "Transformar em Pedido") + item("vd-abrir", "Editar") + item("vd-cancelar-lista", "Cancelar") : item("vd-abrir", "Abrir");
+  if (FVD.aba === "entrega") {
+    const fase = (para, texto) => `<button type="button" role="menuitem" data-acao="vd-fase" data-fase="${para}" data-id="${esc(v.id)}">${texto}</button>`;
+    const acoes = !podeEditarVendas() ? "" : v.fase === "a_entregar" ? fase("entregando", "Saiu para entrega") : v.fase === "entregando" ? fase("entregue", "Marcar como entregue") + fase("a_entregar", "Voltar para A entregar") : "";
+    m.innerHTML = acoes + item("vd-abrir", "Abrir");
+  }
   document.body.appendChild(m);
   const r = botao.getBoundingClientRect();
   m.style.left = Math.max(8, r.right - m.offsetWidth) + "px";
@@ -2540,7 +2545,7 @@ function abrirMenuOrc(botao) {
 }
 async function cancelarOrcDaLista(id) {
   const v = VD.vendas.find(x => x.id === id); if (!v) return;
-  if (!(await confirmar(`Cancelar o orçamento nº ${v.numero_orcamento} (${v.cliente})? Ele sai da lista (marque "Mostrar cancelados" para ver) e pode ser reaberto depois.`, "Cancelar orçamento"))) return;
+  if (!(await confirmar(`Cancelar o orçamento nº ${v.numero_orcamento} (${v.cliente})? Ele sai da lista (escolha o status "Cancelado" para ver) e pode ser reaberto depois.`, "Cancelar orçamento"))) return;
   if (await mudarFaseVenda(id, "cancelado")) aviso("Orçamento cancelado.");
   await carregarVendas(); VD.cache = true; render();
 }
@@ -2550,9 +2555,8 @@ window.addEventListener("scroll", fecharMenuOrc, true);
 window.addEventListener("resize", fecharMenuOrc);
 window.addEventListener("hashchange", fecharMenuOrc);
 function tabelaOrcamentos(ed) {
-  const fases = FVD.todos ? ["orcamento", "cancelado", "pedido", "a_entregar", "entregando", "entregue"] : ["orcamento"];
-  const lista = VD.vendas.filter(v => v.numero_orcamento && fases.includes(v.fase) && casaBusca(v)).sort((a, b) => b.numero_orcamento - a.numero_orcamento);
-  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : `Nenhum orçamento em aberto.${ed ? " Use <b>Novo orçamento</b>." : ""}`}</div>`;
+  const lista = VD.vendas.filter(v => v.numero_orcamento && passaStatus("orcamentos", v) && casaBusca(v)).sort((a, b) => b.numero_orcamento - a.numero_orcamento);
+  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : FVD.stOrc === "orcamento" ? `Nenhum orçamento em aberto.${ed ? " Use <b>Novo orçamento</b>." : ""}` : "Nenhum orçamento neste status."}</div>`;
   const linhas = lista.map(v => `<tr class="vd-linha"${v.fase === "cancelado" ? ` style="opacity:.6"` : ""}>
     <td style="white-space:nowrap">${v.criado_em ? esc(dataOrc(v.criado_em)) : "—"}</td><td class="n"><b>${esc(v.numero_orcamento)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n" style="white-space:nowrap">${valorLinhaTxt(v)}</td>
     <td>${v.fase === "orcamento" ? `<span class="tag">Em aberto</span>` : v.fase === "cancelado" ? `<span class="tag t-perigo">Cancelado</span>` : `<span class="tag t-receber">Virou pedido ${esc(v.numero_pedido)}</span>`}</td>
@@ -2560,18 +2564,38 @@ function tabelaOrcamentos(ed) {
   return `<div class="panel tabela"><table><thead><tr><th>Data</th><th class="n">Nº</th><th>Cliente</th><th class="n">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 const FASES_PEDIDO = ["pedido", ...ETAPAS_ENTREGA];
-function statusPedido(v) {
-  const tag = (nome, cls) => `<span class="tag${cls}">${nome}</span>`;
-  if (v.fase === "a_entregar") return tag("Agendar Entrega", " t-alerta");
-  if (v.fase === "entregando") return tag("Entrega Agendada", " t-alerta");
-  if (v.fase === "entregue") return tag("Entregue", " t-receber");
-  const emProducao = cardsDaVenda(v.id, "producao").some(c => !c.excluido && (c.status === "em_andamento" || c.status === "concluido"));
-  return emProducao ? tag("Em Produção", " t-alerta") : tag("A Produzir", "");
+const COR_STATUS_PEDIDO = { "A Produzir": "", "Em Produção": " t-alerta", "Agendar Entrega": " t-alerta", "Entrega Agendada": " t-alerta", "Entregue": " t-receber" };
+function nomeStatusPedido(v) {
+  if (v.fase === "a_entregar") return "Agendar Entrega";
+  if (v.fase === "entregando") return "Entrega Agendada";
+  if (v.fase === "entregue") return "Entregue";
+  return cardsDaVenda(v.id, "producao").some(c => !c.excluido && (c.status === "em_andamento" || c.status === "concluido")) ? "Em Produção" : "A Produzir";
+}
+const statusPedido = v => { const n = nomeStatusPedido(v); return `<span class="tag${COR_STATUS_PEDIDO[n]}">${n}</span>`; };
+const CHAVE_STATUS = { orcamentos: "stOrc", pedidos: "stPed", entrega: "entrega" };
+function opcoesStatus(aba) {
+  if (aba === "orcamentos") return [["orcamento", "Em aberto"], ["cancelado", "Cancelado"], ["virou", "Virou pedido"], ["todos", "Todos"]];
+  if (aba === "pedidos") return [["todos", "Todos"], ...Object.keys(COR_STATUS_PEDIDO).map(n => [n, n])];
+  return [...ETAPAS_ENTREGA.map(f => [f, FASES_VENDA[f]]), ["todos", "Todos"]];
+}
+function casaStatus(aba, valor, v) {
+  if (aba === "orcamentos") return !!v.numero_orcamento && (valor === "todos" || (valor === "virou" ? FASES_PEDIDO.includes(v.fase) : v.fase === valor));
+  if (aba === "pedidos") return FASES_PEDIDO.includes(v.fase) && (valor === "todos" || nomeStatusPedido(v) === valor);
+  return ETAPAS_ENTREGA.includes(v.fase) && (valor === "todos" || v.fase === valor);
+}
+function passaStatus(aba, v) {
+  const k = CHAVE_STATUS[aba];
+  if (!opcoesStatus(aba).some(o => o[0] === FVD[k])) FVD[k] = { orcamentos: "orcamento", pedidos: "todos", entrega: "a_entregar" }[aba];
+  return casaStatus(aba, FVD[k], v);
+}
+function filtroStatusVd() {
+  const aba = FVD.aba; passaStatus(aba, {});
+  return `<label class="inline">Status <select data-vd="status" id="vd-status" style="width:auto">${opcoesStatus(aba).map(([valor, nome]) => opt(valor, `${nome} (${VD.vendas.filter(v => casaStatus(aba, valor, v)).length})`, FVD[CHAVE_STATUS[aba]])).join("")}</select></label>`;
 }
 const cardDoPedido = v => cardsDaVenda(v.id, "producao").find(x => !x.excluido && S.quadros.some(q => q.nome === x.area));
 function tabelaPedidos() {
-  const lista = VD.vendas.filter(v => FASES_PEDIDO.includes(v.fase) && casaBusca(v)).sort((a, b) => b.numero_pedido - a.numero_pedido);
-  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : "Nenhum pedido ainda."}</div>`;
+  const lista = VD.vendas.filter(v => FASES_PEDIDO.includes(v.fase) && passaStatus("pedidos", v) && casaBusca(v)).sort((a, b) => b.numero_pedido - a.numero_pedido);
+  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : FVD.stPed === "todos" ? "Nenhum pedido ainda." : "Nenhum pedido neste status."}</div>`;
   const linhas = lista.map(v => `<tr class="vd-linha">
     <td style="white-space:nowrap">${v.pedido_em ? esc(dataOrc(v.pedido_em)) : "—"}</td><td class="n"><b>${esc(v.numero_pedido)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n" style="white-space:nowrap">${valorLinhaTxt(v)}</td>
     <td style="white-space:nowrap">${statusPedido(v)}</td>
@@ -2579,25 +2603,20 @@ function tabelaPedidos() {
   return `<div class="panel tabela"><table><thead><tr><th>Data</th><th class="n">Pedido</th><th>Cliente</th><th class="n">Valor</th><th>Status</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
     <p class="muted" style="margin:.75rem 0 0">Histórico de todos os pedidos. Quando todos os cards de produção estiverem Concluídos, o pedido passa sozinho para Agendar Entrega.</p></div>`;
 }
+const dataEntrega = v => ({ a_entregar: v.pronto_em, entregando: v.saiu_em, entregue: v.entregue_em })[v.fase] || "";
 function tabelaEntrega(ed) {
-  if (!ETAPAS_ENTREGA.includes(FVD.entrega)) FVD.entrega = "a_entregar";
-  const cont = s => VD.vendas.filter(v => v.fase === s).length;
-  const seg = `<div class="seg" role="group" aria-label="Situação da entrega" style="margin-bottom:.75rem">${ETAPAS_ENTREGA.map(s => `<button type="button" aria-pressed="${FVD.entrega === s}" data-acao="vd-entrega" data-valor="${s}">${FASES_VENDA[s]} <span class="muted">(${cont(s)})</span></button>`).join("")}</div>`;
-  const ord = { a_entregar: "pronto_em", entregando: "saiu_em", entregue: "entregue_em" }[FVD.entrega];
-  const lista = VD.vendas.filter(v => v.fase === FVD.entrega && casaBusca(v)).sort((a, b) => FVD.entrega === "entregue" ? String(b[ord] || "").localeCompare(String(a[ord] || "")) : String(a[ord] || "").localeCompare(String(b[ord] || "")));
-  if (!lista.length) return seg + `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : `Nenhum pedido em ${FASES_VENDA[FVD.entrega]}.`}</div>`;
-  const quando = { a_entregar: ["Pronto desde", v => quemQuando(v.pronto_em)], entregando: ["Saiu em", v => quemQuando(v.saiu_em, v.saiu_por)], entregue: ["Entregue em", v => quemQuando(v.entregue_em, v.entregue_por)] }[FVD.entrega];
-  const acoes = v => {
-    if (!ed) return "";
-    if (v.fase === "a_entregar") return `<button type="button" class="small primary" data-acao="vd-fase" data-fase="entregando" data-id="${esc(v.id)}">Saiu para entrega</button>`;
-    if (v.fase === "entregando") return ` <button type="button" class="small primary" data-acao="vd-fase" data-fase="entregue" data-id="${esc(v.id)}">Marcar como entregue</button><button type="button" class="small" data-acao="vd-fase" data-fase="a_entregar" data-id="${esc(v.id)}">Voltar para A entregar</button>`;
-    return "";
-  };
-  const fin = v => { const c = cardsDaVenda(v.id, "financeiro")[0]; return c ? `<span class="tag${c.status === "concluido" ? " t-receber" : ""}">${esc(STATUS[c.status] || c.status)}</span><span class="muted" style="display:block;font-size:.85rem">${esc(c.area)}${c.excluido ? " · na lixeira" : ""}</span>` : `<span class="muted">—</span>`; };
-  const linhas = lista.map(v => `<tr><td class="n"><b>${esc(v.numero_pedido)}</b></td><td class="vd-col-cli">${clienteCel(v)}</td><td class="n">${valorVendaTxt(v)}</td><td>${quando[1](v)}</td>${FVD.entrega === "entregue" ? `<td>${fin(v)}</td>` : ""}
-    <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="vd-abrir" data-id="${esc(v.id)}">Abrir</button>${acoes(v)}</div></td></tr>`).join("");
-  return seg + `<div class="panel tabela"><table><thead><tr><th class="n">Pedido</th><th>Cliente e obra</th><th class="n">Valor</th><th>${quando[0]}</th>${FVD.entrega === "entregue" ? "<th>Card de cobrança</th>" : ""}<th></th></tr></thead><tbody>${linhas}</tbody></table>
-    ${FVD.entrega === "entregando" ? `<p class="muted" style="margin:.75rem 0 0">Ao marcar como entregue, o Financeiro recebe um card para criar as cobranças do pedido.</p>` : ""}</div>`;
+  const lista = VD.vendas.filter(v => passaStatus("entrega", v) && casaBusca(v)).sort((a, b) =>
+    FVD.entrega === "todos" ? b.numero_pedido - a.numero_pedido : FVD.entrega === "entregue" ? dataEntrega(b).localeCompare(dataEntrega(a)) : dataEntrega(a).localeCompare(dataEntrega(b)));
+  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : FVD.entrega === "todos" ? "Nenhum pedido na entrega." : `Nenhum pedido em ${FASES_VENDA[FVD.entrega]}.`}</div>`;
+  const titulo = { a_entregar: "Pronto desde", entregando: "Saiu em", entregue: "Entregue em", todos: "Data" }[FVD.entrega];
+  const comCobranca = lista.some(v => v.fase === "entregue");
+  const cobranca = v => { const c = cardsDaVenda(v.id, "financeiro")[0]; return c ? `<span class="tag${c.status === "concluido" ? " t-receber" : ""}">${c.excluido ? "Na lixeira" : esc(STATUS[c.status] || c.status)}</span>` : `<span class="muted">—</span>`; };
+  const linhas = lista.map(v => `<tr class="vd-linha">
+    <td style="white-space:nowrap">${dataEntrega(v) ? esc(dataOrc(dataEntrega(v))) : "—"}</td><td class="n"><b>${esc(v.numero_pedido)}</b></td><td class="vd-col-cli"><b>${esc(v.cliente)}</b>${clipeTxt(v)}</td><td class="n" style="white-space:nowrap">${valorLinhaTxt(v)}</td>
+    <td style="white-space:nowrap"><span class="tag${v.fase === "entregue" ? " t-receber" : " t-alerta"}">${FASES_VENDA[v.fase]}</span></td>${comCobranca ? `<td style="white-space:nowrap">${cobranca(v)}</td>` : ""}
+    <td style="text-align:right"><button type="button" class="vd-redondo" data-acao="vd-menu" data-id="${esc(v.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Opções do pedido ${esc(v.numero_pedido)}" title="Opções"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></td></tr>`).join("");
+  return `<div class="panel tabela"><table><thead><tr><th>${titulo}</th><th class="n">Pedido</th><th>Cliente</th><th class="n">Valor</th><th>Status</th>${comCobranca ? "<th>Cobrança</th>" : ""}<th></th></tr></thead><tbody>${linhas}</tbody></table>
+    ${lista.some(v => v.fase === "entregando") ? `<p class="muted" style="margin:.75rem 0 0">Ao marcar como entregue, o Financeiro recebe um card para criar as cobranças do pedido.</p>` : ""}</div>`;
 }
 
 /* ---- formulário do orçamento / pedido ---- */
@@ -2764,7 +2783,7 @@ async function transformarEmPedido(id, doFormulario) {
     if (doFormulario) { VE = null; fechar(); }
     await carregarVendas(); const p = VD.vendas.find(x => x.id === id);
     aviso(`Pedido nº ${p ? p.numero_pedido : ""} criado. O card foi para o Gestor de Processos e Serviços.`);
-    FVD.aba = "pedidos"; salvarFvd(); VD.cache = true; render();
+    FVD.aba = "pedidos"; FVD.stPed = "todos"; salvarFvd(); VD.cache = true; render();
   } else if (doFormulario) { await carregarVendas(); fechar(); VE = null; VD.cache = true; render(); }
 }
 async function acaoFaseLista(id, fase) {
@@ -2808,7 +2827,7 @@ document.addEventListener("click", async ev => {
   else if (a === "vd-transformar-form") transformarEmPedido(VE.id, true);
   else if (a === "vd-cancelar-orc" || a === "vd-reabrir") {
     const can = a === "vd-cancelar-orc";
-    if (can && !(await confirmar("Cancelar este orçamento? Ele sai da lista (marque \"Mostrar cancelados\" para ver) e pode ser reaberto depois.", "Cancelar orçamento"))) return;
+    if (can && !(await confirmar("Cancelar este orçamento? Ele sai da lista (escolha o status \"Cancelado\" para ver) e pode ser reaberto depois.", "Cancelar orçamento"))) return;
     if (await mudarFaseVenda(VE.id, can ? "cancelado" : "orcamento")) { aviso(can ? "Orçamento cancelado." : "Orçamento reaberto."); const vid = VE.id; VE = null; fechar(); await carregarVendas(); VD.cache = true; render(); if (!can) abrirVenda(vid); }
   }
   else if (a === "vd-prod") escolherProduto(id);
@@ -2839,7 +2858,7 @@ document.addEventListener("input", ev => {
 document.addEventListener("change", ev => {
   const t = ev.target;
   if (t.id === "vd-arq" && VE) { escolherArquivos(t); return; }
-  if (t.dataset && t.dataset.vd === "todos") { FVD.todos = t.checked; salvarFvd(); VD.cache = true; render(); }
+  if (t.dataset && t.dataset.vd === "status") { FVD[CHAVE_STATUS[FVD.aba]] = t.value; salvarFvd(); VD.cache = true; render(); }
 });
 document.addEventListener("keydown", ev => {
   if (ev.key !== "Enter" || !VE) return;
