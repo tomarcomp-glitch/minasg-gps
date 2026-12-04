@@ -2498,7 +2498,7 @@ views.vendas = async () => {
   const alvo = (() => { const q = location.hash.split("?")[1]; return q ? new URLSearchParams(q).get("pedido") : null; })();
   if (alvo) { history.replaceState(null, "", "#/vendas"); setTimeout(() => { if (VD.vendas.some(x => x.id === alvo)) abrirVenda(alvo); else aviso("Pedido não encontrado (ou você não tem acesso a Vendas).", "erro"); }, 0); }
   const ed = podeEditarVendas();
-  const n = { orcamentos: VD.vendas.filter(v => v.fase === "orcamento").length, pedidos: VD.vendas.filter(v => v.fase === "pedido").length, entrega: VD.vendas.filter(v => v.fase === "a_entregar" || v.fase === "entregando").length };
+  const n = { orcamentos: VD.vendas.filter(v => v.fase === "orcamento").length, pedidos: VD.vendas.filter(v => FASES_PEDIDO.includes(v.fase)).length, entrega: VD.vendas.filter(v => v.fase === "a_entregar" || v.fase === "entregando").length };
   if (!["orcamentos", "pedidos", "entrega"].includes(FVD.aba)) FVD.aba = "orcamentos";
   const novo = !ed ? "" : FVD.aba === "orcamentos" ? `<button type="button" class="primary" data-acao="vd-novo" data-fase="orcamento">Novo orçamento</button>` : FVD.aba === "pedidos" ? `<button type="button" class="primary" data-acao="vd-novo" data-fase="pedido">Novo pedido</button>` : "";
   const abas = [["orcamentos", "Orçamentos"], ["pedidos", "Pedidos"], ["entrega", "Entrega"]];
@@ -2519,16 +2519,28 @@ function tabelaOrcamentos(ed) {
     <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="vd-abrir" data-id="${esc(v.id)}">Abrir</button>${ed && v.fase === "orcamento" ? `<button type="button" class="small primary" data-acao="vd-transformar" data-id="${esc(v.id)}">Transformar em Pedido</button>` : ""}</div></td></tr>`).join("");
   return `<div class="panel tabela"><table><thead><tr><th class="n">Nº</th><th>Cliente</th><th class="n">Valor</th><th>Criado</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
+const FASES_PEDIDO = ["pedido", ...ETAPAS_ENTREGA];
+function statusPedido(v) {
+  const detalhe = t => `<span class="muted" style="display:block;font-size:.85rem">${t}</span>`;
+  const tag = (nome, cls) => `<span class="tag${cls}">${nome}</span>`;
+  if (v.fase === "a_entregar") return tag("Agendar Entrega", " t-alerta") + (v.pronto_em ? detalhe("pronto em " + esc(horaBR(v.pronto_em))) : "");
+  if (v.fase === "entregando") return tag("Entrega Agendada", " t-alerta") + (v.saiu_em ? detalhe("saiu em " + esc(horaBR(v.saiu_em))) : "");
+  if (v.fase === "entregue") return tag("Entregue", " t-receber") + (v.entregue_em ? detalhe("em " + esc(horaBR(v.entregue_em))) : "");
+  const cs = cardsDaVenda(v.id, "producao").filter(c => !c.excluido);
+  const nome = cs.some(c => c.status === "em_andamento" || c.status === "concluido") ? "Em Produção" : "A Produzir";
+  const info = !cs.length ? "sem card" : cs.length === 1 ? `card: ${esc(STATUS[cs[0].status] || cs[0].status)}` : `${cs.filter(c => c.status === "concluido").length} de ${cs.length} cards concluídos`;
+  return tag(nome, nome === "Em Produção" ? " t-alerta" : "") + detalhe(info);
+}
 function tabelaPedidos() {
-  const lista = VD.vendas.filter(v => v.fase === "pedido" && casaBusca(v)).sort((a, b) => b.numero_pedido - a.numero_pedido);
-  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : "Nenhum pedido em produção."}</div>`;
+  const lista = VD.vendas.filter(v => FASES_PEDIDO.includes(v.fase) && casaBusca(v)).sort((a, b) => b.numero_pedido - a.numero_pedido);
+  if (!lista.length) return `<div class="panel vazio">${FVD.busca.trim() ? "Nada encontrado nesta busca." : "Nenhum pedido ainda."}</div>`;
   const linhas = lista.map(v => {
     const c = cardsDaVenda(v.id, "producao").find(x => !x.excluido && S.quadros.some(q => q.nome === x.area));
-    return `<tr><td class="n"><b>${esc(v.numero_pedido)}</b>${v.numero_orcamento ? `<span class="muted" style="display:block;font-size:.8rem">orç. ${esc(v.numero_orcamento)}</span>` : ""}</td><td class="vd-col-cli">${clienteCel(v)}</td><td class="n">${valorVendaTxt(v)}</td><td>${andamentoTxt(v)}</td><td>${quemQuando(v.pedido_em, v.pedido_por)}</td>
+    return `<tr><td class="n"><b>${esc(v.numero_pedido)}</b>${v.numero_orcamento ? `<span class="muted" style="display:block;font-size:.8rem">orç. ${esc(v.numero_orcamento)}</span>` : ""}</td><td class="vd-col-cli">${clienteCel(v)}</td><td class="n">${valorVendaTxt(v)}</td><td>${statusPedido(v)}</td><td>${quemQuando(v.pedido_em, v.pedido_por)}</td>
       <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="vd-abrir" data-id="${esc(v.id)}">Abrir</button>${c ? `<button type="button" class="small" data-acao="vd-card" data-id="${esc(c.cartao_id)}">Ver card</button>` : ""}</div></td></tr>`;
   }).join("");
-  return `<div class="panel tabela"><table><thead><tr><th class="n">Pedido</th><th>Cliente</th><th class="n">Valor</th><th>Andamento</th><th>Criado</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
-    <p class="muted" style="margin:.75rem 0 0">Quando todos os cards de produção do pedido estiverem Concluídos, ele passa sozinho para a Entrega (A entregar).</p></div>`;
+  return `<div class="panel tabela"><table><thead><tr><th class="n">Pedido</th><th>Cliente</th><th class="n">Valor</th><th>Status</th><th>Criado</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+    <p class="muted" style="margin:.75rem 0 0">Histórico de todos os pedidos. Quando todos os cards de produção estiverem Concluídos, o pedido passa sozinho para Agendar Entrega.</p></div>`;
 }
 function tabelaEntrega(ed) {
   if (!ETAPAS_ENTREGA.includes(FVD.entrega)) FVD.entrega = "a_entregar";
