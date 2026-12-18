@@ -1,5 +1,5 @@
 // MINASG GPS - guarda o "casco" do aplicativo para abrir rápido. Os dados vêm sempre do servidor.
-const VERSAO = "minasg-gps-v2";
+const VERSAO = "minasg-gps-v3";
 const CASCO = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(CASCO)).then(() => self.skipWaiting()));

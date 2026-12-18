@@ -203,6 +203,74 @@ td.vd-col-itens{min-width:16rem}td.vd-col-cli{min-width:11rem}
 #vd-editor{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:.75rem}
 @media (max-width:820px){.vd-itens li{flex-wrap:wrap}.vd-bts{width:100%;flex-direction:row;flex-wrap:wrap}.vd-bts button{width:auto}.vd-ud{display:contents}.vd-ud button{flex:none}dialog.vd-cheia{width:100vw;height:100vh;max-height:100vh;border-radius:0}}
 @media print{dialog{display:none!important}main{padding:0}.head .tools{display:none}}
+.al-abas{margin-bottom:.6rem}
+.al-filtros{display:flex;flex-direction:column;gap:.6rem}
+.al-qbox input{font-size:1.1rem;min-height:48px}
+.al-info{font-size:.88rem}
+.al-link{border:0;background:transparent;padding:0;min-height:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer}
+.al-link.danger{color:var(--danger)}
+.al-lista{padding:.4rem .6rem}
+.al-cont{font-size:.85rem;padding:.2rem .3rem .4rem}
+.al-res{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:.7rem;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:.4rem .3rem;min-height:60px}
+.al-res:hover{background:var(--accent-soft)}
+.al-th{width:72px;height:54px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:none}
+.al-th img{max-width:100%;max-height:100%;object-fit:contain}
+.al-semimg{font-size:.72rem;color:#6b7280;text-align:center;padding:.2rem;line-height:1.2}
+.al-rt{min-width:0}.al-rt b{font-size:1.02rem}
+.al-rt .m,.al-vlink .m{display:block;color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-rp{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.92rem}.al-rp small{display:block;color:var(--muted);font-size:.78rem}
+.al-mais{width:100%;margin-top:.5rem}
+.al-fcab{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.al-fcab h2{margin:0;flex:1;min-width:0;font-size:1.35rem;overflow-wrap:anywhere}
+.al-peso{font-variant-numeric:tabular-nums;font-weight:600;font-size:1.05rem}
+.al-img{display:flex;align-items:center;justify-content:center;width:100%;min-height:220px;max-height:58vh;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.5rem;cursor:zoom-in;overflow:hidden}
+.al-img img{max-width:100%;max-height:55vh;object-fit:contain}
+.al-img-vazia{cursor:default}
+.al-leg{font-size:.85rem;margin-top:.25rem}
+.al-thumbs{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem 0 .2rem}
+.al-thumbs button{flex:none;width:76px;min-height:0;padding:3px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--surface);font-size:.72rem}
+.al-thumbs button img{width:66px;height:46px;object-fit:contain;background:#fff;border-radius:3px}
+.al-thumbs button[aria-pressed="true"]{border:2px solid var(--accent)}
+.al-thumbs .al-addfoto{justify-content:center;font-size:1rem;height:auto;min-height:66px;border-style:dashed}
+.al-dados{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem .9rem;margin:.8rem 0 .4rem}
+.al-dados>div span{display:block;font-size:.8rem}
+.al-obs{background:var(--warn-soft);color:var(--warn);border-radius:var(--radius);padding:.4rem .6rem;font-size:.9rem}
+.al-origem{font-size:.88rem}
+.al-acoes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.al-vres{margin:.2rem 0 .5rem}
+.al-vgrupo{margin-top:.7rem}
+.al-vlista{list-style:none;margin:0;padding:0}
+.al-vinc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:.6rem;align-items:center;border-bottom:1px solid var(--line);padding:.35rem 0}
+.al-vlink{display:flex;gap:.6rem;align-items:center;text-align:left;border:0;background:transparent;padding:.15rem;min-height:0;min-width:0;width:100%}
+.al-vlink>span:last-child{min-width:0}
+button.al-vlink:hover{background:var(--accent-soft)}
+.al-vbts{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.al-vres-lista{max-height:320px;overflow:auto}
+.al-rot{display:block;font-weight:600;margin-bottom:.2rem;font-size:.92rem}
+.al-aviso-cod{font-size:.85rem;min-height:1.1em;margin-top:.2rem}
+.al-atencao{color:var(--warn)}
+.al-cadcab{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}
+.al-cadcab h2{margin:0}
+.al-campo-lin{display:flex;gap:.4rem;margin-bottom:.4rem}
+.al-fbts{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}.al-fbts button{flex:1}
+.al-fprev{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start;margin-bottom:.6rem}
+.al-fprev img{max-width:100%;max-height:240px;border-radius:var(--radius);border:1px solid var(--line)}
+.al-imp-lista{margin:.3rem 0 .6rem;padding-left:1.2rem}
+.al-rev td{vertical-align:middle}
+.al-zoom{position:fixed;inset:0;z-index:300;background:#111;color:#fff;display:flex;flex-direction:column}
+.al-ztopo{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-top)) .75rem;font-size:.9rem}
+.al-zpalco{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.al-zpalco img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;user-select:none;-webkit-user-drag:none;max-width:none}
+.al-zseta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:var(--radius);background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:1.8rem;padding:0}
+.al-zant{left:.4rem}.al-zprox{right:.4rem}
+@media (max-width:820px){
+  .al-res{grid-template-columns:64px minmax(0,1fr) auto;gap:.5rem}
+  .al-th{width:64px;height:48px}
+  .al-vinc{grid-template-columns:1fr;gap:.25rem}
+  .al-vbts{justify-content:flex-start}
+  .al-img{min-height:180px}
+}
+@media print{.al-filtros,.al-acoes,.al-abas{display:none!important}}
 </style>
 </head>
 <body>
@@ -332,6 +400,7 @@ const Api = (() => {
     if (/(venda_anexos|orc_total|registrar_anexo_venda|remover_anexo_venda|salvar_condicoes_venda)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 14. Rode o arquivo kanban_atualizacao_14.sql no Supabase.";
     if (/(vendas|venda_itens|venda_cartoes|salvar_venda|mudar_fase_venda|vendas_andamento)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 12. Rode o arquivo kanban_atualizacao_12.sql no Supabase.";
     if (/(funcionarios|funcionario_dependentes|salvar_funcionario|mudar_situacao_funcionario)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 16. Rode o arquivo kanban_atualizacao_16.sql no Supabase.";
+    if (/(alm_tipos|alm_fornecedores|alm_catalogos|alm_itens|alm_imagens|alm_vinculos|alm_salvar|alm_importar|alm_registrar|alm_remover|alm_revisar)/i.test(m) && /(schema cache|does not exist|relation|Could not find)/i.test(m)) return "O banco ainda não recebeu a atualização 17. Rode o arquivo kanban_atualizacao_17.sql no Supabase.";
     if (/duplicate key/i.test(m)) return "Já existe um registro igual.";
     if (/JWT expired|invalid JWT/i.test(m)) return "Sessão expirada. Entre de novo.";
     return m;
@@ -397,6 +466,7 @@ const Api = (() => {
     get uid() { return sess && sess.uid; },
     set somenteLeitura(v) { somenteLeitura = !!v; },
     ler, listar, bin: binar,
+    assinar: async (balde, caminho, seg = 3600) => { const r = (await chamar(`/storage/v1/object/sign/${balde}/${caminho.split("/").map(encodeURIComponent).join("/")}`, { metodo: "POST", corpo: { expiresIn: seg } })).dados || {}; const u = r.signedURL || r.signedUrl; if (!u) throw new Error("Não foi possível abrir o arquivo."); return CFG.url + "/storage/v1" + u; },
     inserir: async (t, corpo, query, prefer = "return=representation") => (await chamar(`/rest/v1/${t}${query ? "?" + qs(query) : ""}`, { metodo: "POST", corpo, cab: { Prefer: prefer } })).dados,
     alterar: async (t, filtros, corpo) => (await chamar(`/rest/v1/${t}?${qs(filtros)}`, { metodo: "PATCH", corpo, cab: { Prefer: "return=representation" } })).dados || [],
     apagar: async (t, filtros) => (await chamar(`/rest/v1/${t}?${qs(filtros)}`, { metodo: "DELETE", cab: { Prefer: "return=representation" } })).dados || [],
@@ -1652,11 +1722,12 @@ function montarShell() {
     <a href="#/agenda" data-rota="agenda">Agenda</a>
     ${podeVerVendas() ? `<a href="#/vendas" data-rota="vendas">Vendas</a>` : ""}
     ${podeVerRH() ? `<a href="#/rh" data-rota="rh">Recursos Humanos</a>` : ""}
+    ${podeVerAlmox() ? `<a href="#/almoxarifado" data-rota="almoxarifado">Almoxarifado</a>` : ""}
     ${a ? `<div class="side-grupo" data-adm>Administração</div><a href="#/conferir" data-rota="conferir">Conferir importados</a><a href="#/lixeira" data-rota="lixeira">Lixeira</a><a href="#/usuarios" data-rota="usuarios">Usuários</a><a href="#/areas" data-rota="areas">Áreas e campos</a><a href="#/cadastros" data-rota="cadastros">Cadastros de produção</a><a href="#/importar" data-rota="importar">Importar do Trello</a><a href="#/backup" data-rota="backup">Backup</a>` : ""}
     <div class="side-fim"><span class="muted">${esc(S.verComo ? S.verComo.nome : S.eu.nome)}</span>${instalado ? "" : `<button type="button" class="small" data-acao="instalar">Instalar no celular</button>`}<button type="button" class="small" data-acao="senha">Trocar senha</button><button type="button" class="small" data-acao="sair">Sair</button></div>
   </nav><main id="tela" tabindex="-1"></main></div>`;
 }
-const MODULOS_DE_AREA = ["vendas", "rh"]; // rota igual à chave da área
+const MODULOS_DE_AREA = ["vendas", "rh", "almoxarifado"]; // rota igual à chave da área
 const chaveArea = () => (quadroAtual() || {}).chave;
 const ROTAS_ADMIN = ["conferir", "lixeira", "usuarios", "areas", "cadastros", "importar", "backup"];
 function filtrarMenu(rota) {
@@ -3481,6 +3552,879 @@ document.addEventListener("input", ev => { const t = ev.target; if (t.dataset &&
 let rhTBusca = null;
 document.addEventListener("change", ev => { const t = ev.target; if (t.dataset && t.dataset.rh === "sel") { RH.sel = t.value || null; salvarRh(); RH.cache = true; render(); } });
 dlg.addEventListener("close", () => { setTimeout(() => { if (RH.ed && !dlg.open) RH.ed = null; }, 0); });
+
+/* ===================== ALMOXARIFADO (consulta de fornecedores, cadastro e vínculos) ===================== */
+const AL_SIT = { ativo: "Ativo", descontinuado: "Descontinuado", somente_indice: "Só no índice", inativo: "Inativo" };
+const AL_VT = { equivalente: "Equivalente", substituto: "Substituto", referencia: "Referência", usado_com: "Usado com", possivel_correspondente: "Possível correspondente" };
+const AL_ORG = { desenho_catalogo: "Desenho", tabela_catalogo: "Tabela", foto: "Foto", etiqueta: "Etiqueta" };
+const AL_COLS = "id,fornecedor_id,catalogo_id,tipo_id,codigo,codigo_busca,codigo_sz,descricao,linha,medida,peso_kg_m,medidas_mm,polegadas,campos,pagina_indice,paginas,origem,situacao,observacao,corrigido,criado_por,criado_em,atualizado_por,atualizado_em,versao";
+const AL_PASSO = 60;
+const AL = {
+  carregado: false, semSql: false, tipos: [], forn: [], cats: [], itens: [], imgs: [], vincs: [],
+  porId: new Map(), tipoPor: new Map(), fornPor: new Map(), catPor: new Map(), imgsPor: new Map(), vincPor: new Map(), alias: new Map(), tiposDono: new Map(),
+  aba: pref.ler("al_aba", "consulta"), tipo: pref.ler("al_tipo", ""), dono: pref.ler("al_dono", "todos"),
+  busca: "", lim: AL_PASSO, imgSel: {}, revTipo: "", revSel: new Set(), imp: null, focar: false
+};
+const salvarAl = () => { pref.gravar("al_aba", AL.aba); pref.gravar("al_tipo", AL.tipo); pref.gravar("al_dono", AL.dono); };
+const areaAlmox = () => S.todosQuadros.find(q => q.chave === "almoxarifado") || S.quadros.find(q => q.chave === "almoxarifado");
+const podeVerAlmox = () => admin() || S.quadros.some(q => q.chave === "almoxarifado");
+const podeEditarAlmox = () => { const a = areaAlmox(); return admin() || (!!a && podeEditar(a.id)); };
+const alB = s => String(s ?? "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+const alSz = s => alB(String(s ?? "").replace(/(^|[^0-9])0+(?=[0-9])/g, "$1"));
+const alNum = v => v === null || v === undefined || v === "" ? "" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const alPeso = v => v === null || v === undefined || v === "" ? "" : alNum(v) + " kg/m";
+const alDono = i => i.fornecedor_id ? "f:" + i.fornecedor_id : "c:" + i.catalogo_id;
+const alDonoNome = i => { if (!i) return ""; if (i.fornecedor_id) { const f = AL.fornPor.get(i.fornecedor_id); return f ? f.nome : "—"; } const c = AL.catPor.get(i.catalogo_id); return c ? c.nome : "—"; };
+const alTipoNome = id => { const t = AL.tipoPor.get(id); return t ? t.nome : ""; };
+const alImgsDe = id => AL.imgsPor.get(id) || [];
+const msgAl = e => /(alm_|pode_ver_almox|pode_editar_almox)/.test(e.message) && /(schema cache|does not exist|relation|Could not find)/i.test(e.message) ? "O banco ainda não recebeu a atualização 17. Rode o arquivo kanban_atualizacao_17.sql no Supabase." : e.message;
+const alErro = e => { console.error(e); aviso(msgAl(e), "erro"); if (/Sessão expirada/.test(e.message)) telaLogin(); };
+const alQtd = (n, s, p) => `${Number(n).toLocaleString("pt-BR")} ${n === 1 ? s : p}`;
+const alNomeCat = c => c ? `${/^cat[aá]logo/i.test(c.nome) ? "" : "Catálogo "}${c.nome}${c.edicao ? " " + c.edicao : ""}` : "";
+const alData = iso => iso ? horaBR(iso).slice(0, 8) : "";
+const alItemParam = () => { const m = location.hash.match(/[?&]item=([0-9a-f-]{36})/); return m ? m[1] : null; };
+
+/* ---------- dados ---------- */
+async function alCarregar(forcar) {
+  if (AL.carregado && !forcar) return;
+  try {
+    const [tipos, forn, cats, itens, imgs, vincs] = await Promise.all([
+      Api.listar("alm_tipos", { select: "*", order: "ordem.asc,nome.asc,id.asc" }),
+      Api.listar("alm_fornecedores", { select: "*", order: "ordem.asc,nome.asc,id.asc" }),
+      Api.listar("alm_catalogos", { select: "*", order: "criado_em.asc,id.asc" }),
+      Api.listar("alm_itens", { select: AL_COLS, order: "codigo_busca.asc,id.asc" }),
+      Api.listar("alm_imagens", { select: "id,item_id,caminho,origem,ordem,legenda,pagina,criado_por,criado_em", excluido_em: "is.null", order: "item_id.asc,ordem.asc,id.asc" }),
+      Api.listar("alm_vinculos", { select: "*", situacao: "neq.descartado", order: "criado_em.asc,id.asc" })
+    ]);
+    Object.assign(AL, { tipos, forn, cats, itens, imgs, vincs, semSql: false, carregado: true });
+    alIndexar();
+  } catch (e) {
+    if (!/atualização 17|alm_|schema cache|does not exist|relation|Could not find/i.test(e.message)) throw e;
+    AL.semSql = true; AL.carregado = false;
+  }
+}
+async function alRecarregar(...tabelas) {
+  const q = {
+    tipos: () => Api.listar("alm_tipos", { select: "*", order: "ordem.asc,nome.asc,id.asc" }),
+    forn: () => Api.listar("alm_fornecedores", { select: "*", order: "ordem.asc,nome.asc,id.asc" }),
+    cats: () => Api.listar("alm_catalogos", { select: "*", order: "criado_em.asc,id.asc" }),
+    imgs: () => Api.listar("alm_imagens", { select: "id,item_id,caminho,origem,ordem,legenda,pagina,criado_por,criado_em", excluido_em: "is.null", order: "item_id.asc,ordem.asc,id.asc" }),
+    vincs: () => Api.listar("alm_vinculos", { select: "*", situacao: "neq.descartado", order: "criado_em.asc,id.asc" })
+  };
+  const res = await Promise.all(tabelas.map(t => q[t]()));
+  tabelas.forEach((t, k) => { AL[t] = res[k]; });
+  alIndexar();
+}
+async function alRecarregarItem(id) {
+  const r = await Api.ler("alm_itens", { select: AL_COLS, id: "eq." + id });
+  const k = AL.itens.findIndex(i => i.id === id);
+  if (r.length) { if (k >= 0) AL.itens[k] = r[0]; else AL.itens.push(r[0]); }
+  alIndexar();
+}
+function alIndexar() {
+  AL.tipoPor = new Map(AL.tipos.map(t => [t.id, t]));
+  AL.fornPor = new Map(AL.forn.map(f => [f.id, f]));
+  AL.catPor = new Map(AL.cats.map(c => [c.id, c]));
+  AL.itens.sort((a, b) => a.codigo_busca < b.codigo_busca ? -1 : a.codigo_busca > b.codigo_busca ? 1 : 0);
+  AL.porId = new Map(AL.itens.map(i => [i.id, i]));
+  AL.tiposDono = new Map();
+  for (const i of AL.itens) {
+    i._txt = norm([i.codigo, i.descricao, i.linha, i.medida, i.medidas_mm, i.polegadas, ...Object.values(i.campos || {})].filter(Boolean).join(" "));
+    const k = alDono(i); if (!AL.tiposDono.has(k)) AL.tiposDono.set(k, new Set()); AL.tiposDono.get(k).add(i.tipo_id);
+  }
+  AL.imgsPor = new Map();
+  for (const m of AL.imgs) { if (!AL.imgsPor.has(m.item_id)) AL.imgsPor.set(m.item_id, []); AL.imgsPor.get(m.item_id).push(m); }
+  for (const l of AL.imgsPor.values()) l.sort((a, b) => a.ordem - b.ordem);
+  AL.vincPor = new Map(); AL.alias = new Map();
+  const pv = (id, v) => { if (!AL.vincPor.has(id)) AL.vincPor.set(id, []); AL.vincPor.get(id).push(v); };
+  const al = (id, cod, rot, sug) => { if (!cod) return; if (!AL.alias.has(id)) AL.alias.set(id, []); AL.alias.get(id).push({ b: alB(cod), sz: alSz(cod), cod, rot, sug }); };
+  for (const v of AL.vincs) {
+    if (v.situacao === "descartado") continue;
+    pv(v.item_a, v); if (v.item_b) pv(v.item_b, v);
+    if (v.tipo !== "equivalente" && v.tipo !== "referencia") continue;
+    const sug = v.situacao === "sugerido";
+    if (v.item_b) {
+      const A = AL.porId.get(v.item_a), B = AL.porId.get(v.item_b);
+      if (A && B) { al(A.id, B.codigo, `${AL_VT[v.tipo].toLowerCase()} ${B.codigo} · ${alDonoNome(B)}`, sug); if (v.tipo === "equivalente") al(B.id, A.codigo, `equivalente ${A.codigo} · ${alDonoNome(A)}`, sug); }
+    } else al(v.item_a, v.ref_codigo, `referência ${v.ref_fornecedor ? v.ref_fornecedor + " " : ""}${v.ref_codigo}`, sug);
+  }
+}
+
+/* ---------- imagens: guardadas no aparelho depois da primeira vez ---------- */
+const ALI = { url: new Map(), ativos: 0, fila: [], cache: undefined, obs: null };
+async function alCache() {
+  if (ALI.cache !== undefined) return ALI.cache;
+  try { ALI.cache = ("caches" in window) ? await caches.open("minasg-almox-imagens-v1") : null; } catch (e) { ALI.cache = null; }
+  return ALI.cache;
+}
+const alChave = c => "https://minasg-almox.local/" + caminhoStorage(c);
+function alLimite(fn) {
+  return new Promise((res, rej) => {
+    const rodar = () => { ALI.ativos++; fn().then(res, rej).finally(() => { ALI.ativos--; const p = ALI.fila.shift(); if (p) p(); }); };
+    if (ALI.ativos < 6) rodar(); else ALI.fila.push(rodar);
+  });
+}
+function alImgUrl(caminho) {
+  if (ALI.url.has(caminho)) return ALI.url.get(caminho);
+  const p = (async () => {
+    const c = await alCache();
+    let blob = null;
+    if (c) { try { const r = await c.match(alChave(caminho)); if (r) blob = await r.blob(); } catch (e) { blob = null; } }
+    if (!blob) {
+      blob = await alLimite(() => Api.bin(`/storage/v1/object/authenticated/almox-imagens/${caminhoStorage(caminho)}`));
+      if (c) c.put(alChave(caminho), new Response(blob, { headers: { "Content-Type": blob.type || "image/webp" } })).catch(() => { /* sem espaço: segue sem guardar */ });
+    }
+    return URL.createObjectURL(blob);
+  })();
+  ALI.url.set(caminho, p);
+  p.catch(() => ALI.url.delete(caminho));
+  return p;
+}
+async function alGuardarLocal(caminho, blob) {
+  ALI.url.set(caminho, Promise.resolve(URL.createObjectURL(blob)));
+  const c = await alCache(); if (c) c.put(alChave(caminho), new Response(blob, { headers: { "Content-Type": blob.type } })).catch(() => { /* ok */ });
+}
+async function alPorImg(img) {
+  try { img.src = await alImgUrl(img.dataset.alImg); }
+  catch (e) { const s = document.createElement("span"); s.className = "al-semimg"; s.textContent = e.status === 404 || /não encontrado/i.test(e.message) ? "imagem não enviada" : "sem imagem"; img.replaceWith(s); }
+}
+function alObservar() {
+  if (!ALI.obs && "IntersectionObserver" in window) ALI.obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ALI.obs.unobserve(e.target); alPorImg(e.target); } }), { rootMargin: "400px" });
+  $$("img[data-al-img]:not([src])").forEach(img => { if (img.dataset.alObs) return; img.dataset.alObs = "1"; if (ALI.obs) ALI.obs.observe(img); else alPorImg(img); });
+}
+const alImgTag = (caminho, alt, cls = "") => caminho ? `<img data-al-img="${esc(caminho)}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ""} decoding="async">` : `<span class="al-semimg">sem imagem</span>`;
+const alThumb = i => { const m = i && alImgsDe(i.id)[0]; return `<span class="al-th">${m ? alImgTag(m.caminho, "") : `<span class="al-semimg">—</span>`}</span>`; };
+
+/* ---------- busca ---------- */
+function alListaBase() {
+  return AL.itens.filter(i => (!AL.tipo || i.tipo_id === AL.tipo) && (AL.dono === "todos" || alDono(i) === AL.dono));
+}
+function alBuscar(lista, q) {
+  const txt = String(q || "").trim();
+  if (!txt) return lista.filter(i => i.situacao !== "inativo").map(i => ({ i, p: 0 }));
+  const qb = alB(txt), qs = alSz(txt), pal = norm(txt).split(/\s+/).filter(Boolean);
+  const out = [];
+  for (const i of lista) {
+    let p = 0, via = null;
+    if (qb) {
+      if (i.codigo_busca === qb) p = 100;
+      else if (qs && i.codigo_sz === qs) p = 95;
+      else if (i.codigo_busca.startsWith(qb)) p = 80;
+      else if (qs && i.codigo_sz.startsWith(qs)) p = 75;
+      else if (qb.length >= 2 && i.codigo_busca.includes(qb)) p = 60;
+      else if (qs.length >= 2 && i.codigo_sz.includes(qs)) p = 55;
+      if (p < 70) for (const a of AL.alias.get(i.id) || []) {
+        const pa = a.b === qb || (qs && a.sz === qs) ? 70 : a.b.startsWith(qb) || (qs && a.sz.startsWith(qs)) ? 50 : 0;
+        if (pa > p) { p = pa; via = a; }
+      }
+    }
+    if (!p && pal.length && pal.every(w => i._txt.includes(w))) p = 30;
+    if (!p) continue;
+    if (i.situacao === "inativo" && p < 95) continue;
+    out.push({ i, p, via });
+  }
+  out.sort((a, b) => b.p - a.p || (a.i.codigo_busca < b.i.codigo_busca ? -1 : 1));
+  return out;
+}
+function alDistancia(a, b) {
+  if (Math.abs(a.length - b.length) > 3) return 99;
+  let ant = Array.from({ length: b.length + 1 }, (_, k) => k);
+  for (let x = 1; x <= a.length; x++) {
+    const cur = [x];
+    for (let y = 1; y <= b.length; y++) cur[y] = Math.min(ant[y] + 1, cur[y - 1] + 1, ant[y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1));
+    ant = cur;
+  }
+  return ant[b.length];
+}
+function alParecidos(lista, q) {
+  const qb = alB(q); if (qb.length < 2) return [];
+  const lim = Math.max(1, Math.min(3, Math.floor(qb.length / 3)));
+  return lista.filter(i => i.situacao !== "inativo").map(i => ({ i, d: Math.min(alDistancia(qb, i.codigo_busca), alDistancia(alSz(q), i.codigo_sz)) }))
+    .filter(x => x.d <= lim).sort((a, b) => a.d - b.d || (a.i.codigo_busca < b.i.codigo_busca ? -1 : 1)).slice(0, 6).map(x => x.i);
+}
+
+/* ---------- tela ---------- */
+views.almoxarifado = async () => {
+  if (!podeVerAlmox()) return `<div class="vazio">Você não tem acesso ao Almoxarifado. O administrador libera em Usuários › Acessos, na área <b>Almoxarifado</b>.</div>`;
+  await alCarregar(false);
+  const sub = "Consulta dos catálogos dos fornecedores, conferência de itens recebidos e identificação de peças no estoque.";
+  if (AL.semSql) return cabecalho("Almoxarifado", sub) + `<div class="panel vazio">O banco ainda não recebeu a atualização 17. Rode o arquivo <b>kanban_atualizacao_17.sql</b> no Supabase (SQL Editor) e recarregue esta tela.</div>`;
+  const ed = podeEditarAlmox();
+  if (!ed || !["consulta", "revisar", "cadastros"].includes(AL.aba)) AL.aba = "consulta";
+  if (alItemParam()) AL.aba = "consulta";
+  const nSug = AL.vincs.filter(v => v.situacao === "sugerido").length;
+  const abas = [["consulta", "Consulta"], ["revisar", `Vínculos a revisar <span class="muted">(${nSug})</span>`], ["cadastros", "Cadastros"]];
+  const barra = ed ? `<div class="panel ag-barra al-abas"><div class="seg" role="group" aria-label="Aba">${abas.map(a => `<button type="button" aria-pressed="${AL.aba === a[0]}" data-acao="al-aba" data-valor="${a[0]}">${a[1]}</button>`).join("")}</div></div>` : "";
+  const novo = ed && AL.aba !== "revisar" ? `<button type="button" class="primary" data-acao="al-novo-item">Novo item</button>` : "";
+  setTimeout(alPosRender, 0);
+  return cabecalho("Almoxarifado", sub, `<button type="button" data-acao="al-atualizar">Atualizar</button>${novo}`)
+    + (ed ? "" : `<div class="banner"><span>Você só tem leitura no Almoxarifado.</span></div>`) + barra
+    + (AL.aba === "revisar" ? alAbaRevisar() : AL.aba === "cadastros" ? alAbaCadastros() : alAbaConsulta(ed));
+};
+function alPosRender() {
+  alObservar();
+  if (AL.focar) { AL.focar = false; const q = $("#al-q"); if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) { /* ok */ } } }
+}
+
+function alOpcoesDono() {
+  const temTipo = k => !AL.tipo || (AL.tiposDono.get(k) || new Set()).has(AL.tipo);
+  const forn = AL.forn.filter(f => (f.ativo || AL.dono === "f:" + f.id) && (!AL.tipo || (f.tipos || []).includes(AL.tipo) || temTipo("f:" + f.id)));
+  const refs = AL.cats.filter(c => c.natureza === "referencia" && (c.ativo || AL.dono === "c:" + c.id) && temTipo("c:" + c.id));
+  if (AL.dono !== "todos" && !forn.some(f => "f:" + f.id === AL.dono) && !refs.some(c => "c:" + c.id === AL.dono)) AL.dono = "todos";
+  return opt("todos", "Todos os fornecedores", AL.dono)
+    + (forn.length ? `<optgroup label="Fornecedores">${forn.map(f => opt("f:" + f.id, f.nome, AL.dono)).join("")}</optgroup>` : "")
+    + (refs.length ? `<optgroup label="Catálogos de referência">${refs.map(c => opt("c:" + c.id, c.nome + (c.edicao ? " " + c.edicao : ""), AL.dono)).join("")}</optgroup>` : "");
+}
+function alInfo(n) {
+  let base = "Todos os fornecedores";
+  if (AL.dono.startsWith("f:")) {
+    const f = AL.fornPor.get(AL.dono.slice(2));
+    const c = AL.cats.filter(x => x.fornecedor_id === (f && f.id) && x.ativo && x.importado_em).sort((a, b) => (b.importado_em || "").localeCompare(a.importado_em || ""))[0];
+    base = c ? `${c.nome}${c.edicao ? " " + c.edicao : ""}` : (f ? f.nome : "");
+  } else if (AL.dono.startsWith("c:")) { const c = AL.catPor.get(AL.dono.slice(2)); base = c ? `Referência: ${c.nome}${c.edicao ? " " + c.edicao : ""}` : ""; }
+  return `${esc(base)} · ${alQtd(n, "item", "itens")}${("caches" in window) && n ? ` · <button type="button" class="al-link" data-acao="al-baixar-imgs" title="Guarda as imagens neste aparelho: abre mais rápido e gasta menos internet">guardar imagens no aparelho</button>` : ""}`;
+}
+function alAbaConsulta(ed) {
+  const tiposAtivos = AL.tipos.filter(t => t.ativo || t.id === AL.tipo);
+  if (AL.tipo && !AL.tipoPor.has(AL.tipo)) AL.tipo = "";
+  const chips = `<div class="seg" role="group" aria-label="Tipo">${[["", "Todos"], ...tiposAtivos.map(t => [t.id, t.nome])].map(t => `<button type="button" aria-pressed="${AL.tipo === t[0]}" data-acao="al-tipo" data-valor="${esc(t[0])}">${esc(t[1])}</button>`).join("")}</div>`;
+  const donos = alOpcoesDono();
+  const base = alListaBase().filter(i => i.situacao !== "inativo");
+  const topo = `<div class="panel al-filtros">${chips}
+    <div class="field" style="margin:0"><label for="al-dono">Fornecedor</label><select id="al-dono" data-al="dono">${donos}</select></div>
+    <div class="al-qbox"><label for="al-q" class="sr">Buscar</label><input id="al-q" type="search" data-al="busca" value="${esc(AL.busca)}" placeholder="Código, descrição ou medida" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"></div>
+    <div class="muted al-info" id="al-info">${alInfo(base.length)}</div></div>`;
+  const sel = alItemParam() && AL.porId.get(alItemParam());
+  return topo + `<div id="al-res">${sel ? alHtmlFicha(sel, ed) : alHtmlResultados(ed)}</div>`;
+}
+function alHtmlResultados(ed) {
+  const lista = alListaBase();
+  if (!AL.itens.length) return `<div class="panel vazio">Nenhum item cadastrado ainda.${admin() ? " Importe o catálogo do fornecedor em <b>Cadastros › Importar catálogo</b>." : ed ? " Use <b>Novo item</b> ou peça ao administrador para importar o catálogo." : ""}</div>`;
+  const res = alBuscar(lista, AL.busca);
+  if (!res.length) {
+    const par = alParecidos(lista, AL.busca);
+    const cad = ed && alB(AL.busca) ? `<p><button type="button" data-acao="al-cadastrar-codigo">Cadastrar “${esc(AL.busca.trim())}” como item novo</button></p>` : "";
+    const outros = AL.dono !== "todos" ? alBuscar(AL.itens.filter(i => !AL.tipo || i.tipo_id === AL.tipo), AL.busca).length : 0;
+    return `<div class="panel"><p><b>Nada encontrado para “${esc(AL.busca.trim())}”.</b></p>${par.length ? `<p>Você quis dizer: ${par.map(i => `<button type="button" class="small" data-acao="al-sugerir" data-valor="${esc(i.codigo)}">${esc(i.codigo)}</button>`).join(" ")}</p>` : ""}${outros ? `<p><button type="button" class="small" data-acao="al-todos-forn">Procurar em todos os fornecedores (${outros})</button></p>` : ""}${cad}</div>`;
+  }
+  const mostra = res.slice(0, AL.lim);
+  const linhas = mostra.map(({ i, via }) => {
+    const sit = i.situacao !== "ativo" ? ` <span class="tag${i.situacao === "inativo" ? " t-perigo" : " t-alerta"}">${esc(AL_SIT[i.situacao])}</span>` : "";
+    const m = [i.descricao, i.medida, i.linha].filter(Boolean).join(" · ");
+    return `<button type="button" class="al-res" data-acao="al-abrir" data-id="${esc(i.id)}">${alThumb(i)}
+      <span class="al-rt"><b>${esc(i.codigo)}</b>${sit}${via ? ` <span class="tag t-pagar" title="${esc(via.rot)}">via ${esc(via.cod)}${via.sug ? " (sugerido)" : ""}</span>` : ""}<span class="m">${esc(m || alTipoNome(i.tipo_id))}</span></span>
+      <span class="al-rp">${esc(alPeso(i.peso_kg_m))}${AL.dono === "todos" ? `<small>${esc(alDonoNome(i))}</small>` : ""}</span></button>`;
+  }).join("");
+  const mais = res.length > mostra.length ? `<button type="button" class="al-mais" data-acao="al-mais">Mostrar mais ${Math.min(AL_PASSO, res.length - mostra.length)} (de ${res.length})</button>` : "";
+  return `<div class="panel al-lista"><div class="muted al-cont">${AL.busca.trim() ? alQtd(res.length, "encontrado", "encontrados") : `${alQtd(res.length, "item", "itens")} · digite para buscar`}</div>${linhas}${mais}</div>`;
+}
+function alAtualizarResultados() {
+  const r = $("#al-res"); if (!r) return;
+  if (alItemParam()) history.replaceState(null, "", "#/almoxarifado");
+  r.innerHTML = alHtmlResultados(podeEditarAlmox());
+  const n = $("#al-info"); if (n) n.innerHTML = alInfo(alListaBase().filter(i => i.situacao !== "inativo").length);
+  alObservar();
+}
+
+/* ---------- ficha do item ---------- */
+function alPagina(i, c) {
+  let p = /^\d{1,4}$/.test(i.pagina_indice || "") ? Number(i.pagina_indice) : NaN;
+  if (Number.isNaN(p)) { const m = String(i.paginas || "").split(/[,;\s]+/).find(x => /^\d{1,4}$/.test(x)); p = m ? Number(m) : NaN; }
+  if (Number.isNaN(p)) return null;
+  p += (c && c.pagina_offset) || 0;
+  return p > 0 ? p : null;
+}
+function alGruposVinculos(i) {
+  const g = { sub_por: [], substitui: [], equivalente: [], referencia: [], ref_por: [], usado_com: [], possivel_correspondente: [] };
+  for (const v of AL.vincPor.get(i.id) || []) {
+    const souA = v.item_a === i.id, outro = v.item_b ? AL.porId.get(souA ? v.item_b : v.item_a) : null;
+    const e = { v, outro };
+    if (v.tipo === "substituto") (souA ? g.sub_por : g.substitui).push(e);
+    else if (v.tipo === "referencia") (souA ? g.referencia : g.ref_por).push(e);
+    else g[v.tipo].push(e);
+  }
+  return g;
+}
+function alHtmlVinculo(e, ed) {
+  const { v, outro } = e;
+  const alvo = outro
+    ? `<button type="button" class="al-vlink" data-acao="al-abrir" data-id="${esc(outro.id)}">${alThumb(outro)}<span><b>${esc(outro.codigo)}</b><span class="m">${esc([alDonoNome(outro), outro.descricao || alTipoNome(outro.tipo_id)].filter(Boolean).join(" · "))}</span></span></button>`
+    : `<div class="al-vlink al-vext"><span class="al-th"><span class="al-semimg">ref.</span></span><span><b>${esc(v.ref_codigo)}</b><span class="m">${esc(v.ref_fornecedor || "código de referência")}</span></span></div>`;
+  const bts = !ed ? "" : v.situacao === "sugerido"
+    ? `<button type="button" class="small" data-acao="al-v-confirmar" data-id="${esc(v.id)}">Confirmar</button><button type="button" class="small danger" data-acao="al-v-descartar" data-id="${esc(v.id)}">Descartar</button>`
+    : `<button type="button" class="small danger" data-acao="al-v-descartar" data-id="${esc(v.id)}" title="Tira este vínculo (fica registrado como descartado)">Tirar</button>`;
+  return `<li class="al-vinc">${alvo}<div class="al-vobs">${v.situacao === "sugerido" ? `<span class="tag t-alerta">sugerido</span> ` : ""}${v.observacao ? `<span class="muted">${esc(v.observacao)}</span>` : ""}</div>${bts ? `<div class="al-vbts">${bts}</div>` : ""}</li>`;
+}
+function alHtmlFicha(i, ed) {
+  const imgs = alImgsDe(i.id);
+  let k = AL.imgSel[i.id] || 0; if (k >= imgs.length) k = 0;
+  const m = imgs[k];
+  const t = AL.tipoPor.get(i.tipo_id), c = i.catalogo_id ? AL.catPor.get(i.catalogo_id) : null;
+  const fotos = imgs.filter(x => x.origem === "foto").length, etq = imgs.filter(x => x.origem === "etiqueta").length;
+  let nf = 0, ne = 0, nd = 0;
+  const rot = x => x.origem === "foto" ? `foto${fotos > 1 ? " " + (++nf) : ""}` : x.origem === "etiqueta" ? `etiqueta${etq > 1 ? " " + (++ne) : ""}` : x.origem === "tabela_catalogo" ? "tabela" : `desenho${imgs.filter(y => y.origem === "desenho_catalogo").length > 1 ? " " + (++nd) : ""}`;
+  const thumbs = imgs.length > 1 || ed ? `<div class="al-thumbs" role="group" aria-label="Imagens">${imgs.map((x, j) => `<button type="button" data-acao="al-img-sel" data-id="${esc(i.id)}" data-i="${j}" aria-pressed="${j === k}" title="${esc(x.legenda || AL_ORG[x.origem])}">${alImgTag(x.caminho, "")}<span>${esc(rot(x))}</span></button>`).join("")}${ed ? `<button type="button" class="al-addfoto" data-acao="al-foto" data-id="${esc(i.id)}" aria-label="Adicionar foto">+ 📷</button>` : ""}</div>` : "";
+  const principal = m ? `<button type="button" class="al-img" data-acao="al-zoom" data-id="${esc(i.id)}" data-i="${k}" aria-label="Ampliar imagem">${alImgTag(m.caminho, `Imagem de ${i.codigo}`)}</button>${m.legenda || m.origem === "foto" || m.origem === "etiqueta" ? `<div class="muted al-leg">${esc([AL_ORG[m.origem], m.legenda, m.criado_por ? `por ${String(nomeDe(m.criado_por)).split(" ")[0]} em ${alData(m.criado_em)}` : ""].filter(Boolean).join(" · "))}${ed && (m.origem === "foto" || m.origem === "etiqueta" || admin()) ? ` <button type="button" class="al-link danger" data-acao="al-img-tirar" data-id="${esc(m.id)}">tirar esta imagem</button>` : ""}</div>` : ""}`
+    : `<div class="al-img al-img-vazia"><span class="al-semimg">Sem imagem${ed ? ". Use + 📷 para fotografar a peça." : "."}</span></div>`;
+  const dado = (r, v) => v ? `<div><span class="muted">${esc(r)}</span><b>${esc(v)}</b></div>` : "";
+  const campos = (t && Array.isArray(t.campos) ? t.campos : []).map(cp => dado(cp.rotulo, (i.campos || {})[cp.chave])).join("");
+  const dados = [dado("Peso", alPeso(i.peso_kg_m)), dado("Medida", i.medida), dado("Medidas (mm)", i.medidas_mm), dado("Polegadas", i.polegadas), campos, dado("Tipo", t ? t.nome : ""), dado("Linha", i.linha)].join("");
+  const pg = c ? alPagina(i, c) : null;
+  const origem = c ? `${alNomeCat(c)}${i.paginas ? `, pág. ${i.paginas}` : ""}${i.pagina_indice && i.pagina_indice !== i.paginas ? ` (índice: pág. ${i.pagina_indice})` : ""}` : `Cadastrado no app${i.criado_por ? " por " + nomeDe(i.criado_por) : ""} em ${alData(i.criado_em)}`;
+  const corr = i.corrigido ? ` · corrigido no app${i.atualizado_por ? " por " + nomeDe(i.atualizado_por) : ""} em ${alData(i.atualizado_em)}` : "";
+  const g = alGruposVinculos(i);
+  const grupos = [["sub_por", "Pode ser substituído por"], ["substitui", "Substitui"], ["equivalente", "Equivalentes"], ["referencia", "Referências"], ["ref_por", "Referenciado por"], ["usado_com", "Usado com"], ["possivel_correspondente", "Possível correspondente"]].filter(x => g[x[0]].length);
+  const resumoV = grupos.length ? `<p class="al-vres">${grupos.map(x => `<button type="button" class="al-link" data-acao="al-ir-grupo" data-valor="${x[0]}">${esc(x[1])} (${g[x[0]].length})</button>`).join(" · ")}</p>` : "";
+  const vinc = grupos.map(x => `<div class="al-vgrupo" id="al-g-${x[0]}"><h3>${esc(x[1])} (${g[x[0]].length})</h3><ul class="al-vlista">${g[x[0]].map(e => alHtmlVinculo(e, ed)).join("")}</ul></div>`).join("");
+  const bts = ed ? `<div class="al-acoes"><button type="button" data-acao="al-editar-item" data-id="${esc(i.id)}">Editar</button><button type="button" data-acao="al-foto" data-id="${esc(i.id)}">Adicionar foto</button><button type="button" data-acao="al-vincular" data-id="${esc(i.id)}">Vincular</button></div>` : "";
+  return `<div class="panel al-ficha">
+    <div class="al-fcab"><button type="button" class="small" data-acao="al-voltar">← Resultados</button><h2><span class="al-cod">${esc(i.codigo)}</span>${i.situacao !== "ativo" ? ` <span class="tag${i.situacao === "inativo" ? " t-perigo" : " t-alerta"}">${esc(AL_SIT[i.situacao])}</span>` : ""}</h2><span class="al-peso">${esc(alPeso(i.peso_kg_m))}</span></div>
+    <p class="muted" style="margin:.1rem 0 .6rem">${esc([alDonoNome(i), i.descricao].filter(Boolean).join(" · "))}</p>
+    ${principal}${thumbs}
+    <div class="al-dados">${dados}</div>
+    ${i.observacao ? `<p class="al-obs">${esc(i.observacao)}</p>` : ""}
+    <p class="muted al-origem">${esc(origem + corr)}${c && c.pdf_caminho ? ` <button type="button" class="small" data-acao="al-pdf" data-id="${esc(i.id)}">Ver no catálogo${pg ? " (pág. " + pg + ")" : ""}</button>` : ""}</p>
+    ${bts}
+    <div class="bloco"><h2 style="margin-bottom:.3rem">Vínculos</h2>${resumoV || `<p class="muted">Nenhum vínculo.${ed ? " Use <b>Vincular</b> para ligar substitutos, equivalentes de outros fornecedores e códigos de referência." : ""}</p>`}${vinc}</div>
+  </div>`;
+}
+
+/* ---------- ampliar imagem (dois dedos, arrastar, toque duplo) ---------- */
+function alZoom(itemId, idx) {
+  const imgs = alImgsDe(itemId); if (!imgs.length) return;
+  let k = idx, s = 1, x = 0, y = 0, toque = 0;
+  const pts = new Map(); let ini = null;
+  const el = document.createElement("div");
+  el.className = "al-zoom"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Imagem ampliada");
+  el.innerHTML = `<div class="al-ztopo"><span id="al-zt"></span><button type="button" class="small" id="al-zf">Fechar</button></div><div class="al-zpalco"><img alt=""></div>${imgs.length > 1 ? `<button type="button" class="al-zseta al-zant" aria-label="Anterior">‹</button><button type="button" class="al-zseta al-zprox" aria-label="Próxima">›</button>` : ""}`;
+  document.body.appendChild(el);
+  const img = el.querySelector("img"), palco = el.querySelector(".al-zpalco"), ant = document.activeElement;
+  const aplicar = () => { img.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`; };
+  const ajustar = () => { const w = palco.clientWidth, h = palco.clientHeight, iw = img.naturalWidth || 1, ih = img.naturalHeight || 1; const f = Math.min(w / iw, h / ih) * .96; img.style.width = iw * f + "px"; img.style.height = ih * f + "px"; };
+  const mostrar = async () => {
+    s = 1; x = 0; y = 0; aplicar();
+    const m = imgs[k]; $("#al-zt").textContent = `${k + 1} de ${imgs.length} · ${AL_ORG[m.origem]}${m.legenda ? " · " + m.legenda : ""}`;
+    try { img.src = await alImgUrl(m.caminho); img.onload = ajustar; if (img.complete) ajustar(); } catch (e) { $("#al-zt").textContent = "Não foi possível carregar a imagem."; }
+  };
+  const fechar = () => { window.removeEventListener("keydown", tecla, true); window.removeEventListener("resize", ajustar); el.remove(); if (ant && ant.focus) ant.focus(); };
+  const ir = d => { k = (k + d + imgs.length) % imgs.length; mostrar(); };
+  const tecla = ev => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); fechar(); } else if (ev.key === "ArrowRight") ir(1); else if (ev.key === "ArrowLeft") ir(-1); };
+  const zoomEm = (ns, cx, cy) => { ns = Math.min(8, Math.max(1, ns)); const r = palco.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2; x = px - (px - x) * ns / s; y = py - (py - y) * ns / s; s = ns; if (s === 1) { x = 0; y = 0; } aplicar(); };
+  palco.addEventListener("pointerdown", ev => { palco.setPointerCapture(ev.pointerId); pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); ini = { s, x, y, pts: new Map([...pts].map(([a, b]) => [a, { ...b }])) }; });
+  palco.addEventListener("pointermove", ev => {
+    if (!pts.has(ev.pointerId) || !ini) return;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    const atual = [...pts.values()], antes = [...ini.pts.values()];
+    if (atual.length >= 2 && antes.length >= 2) {
+      const d0 = Math.hypot(antes[0].x - antes[1].x, antes[0].y - antes[1].y) || 1, d1 = Math.hypot(atual[0].x - atual[1].x, atual[0].y - atual[1].y);
+      s = ini.s; x = ini.x; y = ini.y; zoomEm(ini.s * d1 / d0, (atual[0].x + atual[1].x) / 2, (atual[0].y + atual[1].y) / 2);
+    } else if (atual.length === 1 && ini.s > 1) { const a = antes[0]; x = ini.x + atual[0].x - a.x; y = ini.y + atual[0].y - a.y; aplicar(); }
+  });
+  const soltar = ev => {
+    const a = ini && ini.pts.get(ev.pointerId), b = pts.get(ev.pointerId);
+    pts.delete(ev.pointerId); ini = pts.size ? { s, x, y, pts: new Map([...pts].map(([p, q]) => [p, { ...q }])) } : null;
+    if (!a || !b || pts.size) return;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    if (s === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && imgs.length > 1) { ir(dx < 0 ? 1 : -1); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { const agora = Date.now(); if (agora - toque < 320) { zoomEm(s > 1 ? 1 : 2.5, b.x, b.y); toque = 0; } else toque = agora; }
+  };
+  palco.addEventListener("pointerup", soltar); palco.addEventListener("pointercancel", soltar);
+  palco.addEventListener("wheel", ev => { ev.preventDefault(); zoomEm(s * (ev.deltaY < 0 ? 1.2 : 1 / 1.2), ev.clientX, ev.clientY); }, { passive: false });
+  el.querySelector("#al-zf").onclick = fechar;
+  if (imgs.length > 1) { el.querySelector(".al-zant").onclick = () => ir(-1); el.querySelector(".al-zprox").onclick = () => ir(1); }
+  window.addEventListener("keydown", tecla, true); window.addEventListener("resize", ajustar);
+  el.querySelector("#al-zf").focus();
+  mostrar();
+}
+
+/* ---------- foto: reduz no aparelho antes de enviar ---------- */
+async function alReduzir(file, max = 1600) {
+  let fonte;
+  try { fonte = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    fonte = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("Não foi possível ler esta imagem.")); im.src = URL.createObjectURL(file); });
+  }
+  const w = fonte.width, h = fonte.height, f = Math.min(1, max / Math.max(w, h));
+  const cv = document.createElement("canvas"); cv.width = Math.round(w * f); cv.height = Math.round(h * f);
+  cv.getContext("2d").drawImage(fonte, 0, 0, cv.width, cv.height);
+  const blob = await new Promise(res => cv.toBlob(res, "image/webp", 0.82));
+  if (blob && blob.type === "image/webp") return blob;
+  return await new Promise(res => cv.toBlob(res, "image/jpeg", 0.85));
+}
+function alFoto(itemId) {
+  const i = AL.porId.get(itemId); if (!i) return;
+  const st = { blob: null };
+  abrir2(`<form id="al-f-foto" novalidate><h2>Adicionar imagem — ${esc(i.codigo)}</h2>
+    <div class="field"><label for="af-org">O que é</label><select id="af-org">${opt("foto", "Foto da peça", "foto")}${opt("etiqueta", "Foto da etiqueta", "")}</select></div>
+    <div class="al-fbts"><button type="button" id="af-cam">Tirar foto</button><button type="button" id="af-gal">Escolher da galeria</button></div>
+    <input type="file" id="af-arq-cam" accept="image/*" capture="environment" hidden><input type="file" id="af-arq-gal" accept="image/*" hidden>
+    <div id="af-prev" class="al-fprev"></div>
+    <div class="field"><label for="af-leg">Legenda (opcional)</label><input id="af-leg" maxlength="200" placeholder="Ex.: peça da prateleira 3"></div>
+    <div class="erro-campo" id="af-erro" role="alert"></div>
+    <div class="rodape-dialogo"><button type="button" id="af-nao">Cancelar</button><button type="submit" class="primary" id="af-ok" disabled>Enviar</button></div></form>`);
+  $("#af-cam").onclick = () => $("#af-arq-cam").click();
+  $("#af-gal").onclick = () => $("#af-arq-gal").click();
+  $("#af-nao").onclick = fechar2;
+  const escolher = async ev => {
+    const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    $("#af-erro").textContent = ""; $("#af-prev").textContent = "Preparando a imagem…"; $("#af-ok").disabled = true;
+    try {
+      st.blob = await alReduzir(f);
+      $("#af-prev").innerHTML = `<img src="${URL.createObjectURL(st.blob)}" alt="Prévia"><span class="muted">${esc(tamanhoTxt(st.blob.size))} (original ${esc(tamanhoTxt(f.size))})</span>`;
+      $("#af-ok").disabled = false; $("#af-ok").focus();
+    } catch (e) { st.blob = null; $("#af-prev").textContent = ""; $("#af-erro").textContent = e.message || "Não foi possível ler esta imagem."; }
+  };
+  $("#af-arq-cam").onchange = escolher; $("#af-arq-gal").onchange = escolher;
+  $("#al-f-foto").onsubmit = async ev => {
+    ev.preventDefault();
+    if (!st.blob) { $("#af-erro").textContent = "Tire a foto ou escolha uma imagem."; return; }
+    const ext = st.blob.type === "image/webp" ? "webp" : "jpg";
+    const cam = `fotos/${itemId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const b = $("#af-ok"); b.disabled = true; b.textContent = "Enviando…";
+    try {
+      await Api.bin(`/storage/v1/object/almox-imagens/${caminhoStorage(cam)}`, { metodo: "POST", corpo: st.blob, tipo: st.blob.type });
+      const org = $("#af-org").value, leg = $("#af-leg").value.trim() || null;
+      const id = await Api.rpc("alm_registrar_imagem", { p_item: itemId, p_caminho: cam, p_origem: org, p_legenda: leg, p_bytes: st.blob.size });
+      await alGuardarLocal(cam, st.blob);
+      const ordem = alImgsDe(itemId).reduce((mx, m) => Math.max(mx, m.ordem), 0) + 10;
+      AL.imgs.push({ id, item_id: itemId, caminho: cam, origem: org, ordem, legenda: leg, criado_por: Api.uid, criado_em: new Date().toISOString() });
+      alIndexar(); AL.imgSel[itemId] = alImgsDe(itemId).length - 1;
+      fechar2(); aviso("Imagem adicionada."); render();
+    } catch (e) { $("#af-erro").textContent = msgAl(e); b.disabled = false; b.textContent = "Enviar"; }
+  };
+}
+
+/* ---------- cadastro de item ---------- */
+function alDonosSelect(sel, soAtivos) {
+  const forn = AL.forn.filter(f => !soAtivos || f.ativo || "f:" + f.id === sel), refs = AL.cats.filter(c => c.natureza === "referencia" && (!soAtivos || c.ativo || "c:" + c.id === sel));
+  return `<option value="">Escolha…</option>${forn.length ? `<optgroup label="Fornecedores">${forn.map(f => opt("f:" + f.id, f.nome, sel)).join("")}</optgroup>` : ""}${refs.length ? `<optgroup label="Catálogos de referência">${refs.map(c => opt("c:" + c.id, c.nome + (c.edicao ? " " + c.edicao : ""), sel)).join("")}</optgroup>` : ""}`;
+}
+function alCamposTipoHtml(tipoId, valores) {
+  const t = AL.tipoPor.get(tipoId), cs = t && Array.isArray(t.campos) ? t.campos : [];
+  if (!cs.length) return "";
+  return `<div class="grade3">${cs.map(c => `<div class="field"><label for="ai-c-${esc(c.chave)}">${esc(c.rotulo)}</label><input id="ai-c-${esc(c.chave)}" data-ai-campo="${esc(c.chave)}" maxlength="100" value="${esc((valores || {})[c.chave] || "")}"></div>`).join("")}</div>`;
+}
+function alFormItem(it, preset) {
+  const novo = !it, i = it || { situacao: "ativo", campos: {}, ...(preset || {}) };
+  const dono = novo ? (preset && preset.dono) || (AL.dono !== "todos" ? AL.dono : "") : alDono(i);
+  const tipoSel = i.tipo_id || AL.tipo || (AL.tipos.find(t => t.ativo) || {}).id || "";
+  const tipos = AL.tipos.filter(t => t.ativo || t.id === i.tipo_id);
+  const sits = [["ativo", "Ativo"], ["descontinuado", "Descontinuado"], ["inativo", "Inativo (some da busca)"]].concat(i.situacao === "somente_indice" ? [["somente_indice", "Só no índice do catálogo"]] : []);
+  abrir(`<form id="al-f-item" novalidate>
+    <div class="barra-cartao"><h2>${novo ? "Novo item" : "Editar " + esc(i.codigo)}</h2><div class="acoes"><button type="button" data-acao="al-fi-fechar">Cancelar</button><button type="submit" class="primary">Salvar</button></div></div>
+    ${!novo && i.origem === "catalogo" ? `<div class="banner"><span>Item do catálogo: a correção fica guardada mesmo se o catálogo for importado de novo.</span></div>` : ""}
+    <div class="grade2">
+      <div class="field"><label for="ai-dono">Fornecedor ou catálogo *</label><select id="ai-dono"${novo ? "" : " disabled"}>${alDonosSelect(dono, novo)}</select></div>
+      <div class="field"><label for="ai-tipo">Tipo *</label><select id="ai-tipo">${tipos.map(t => opt(t.id, t.nome, tipoSel)).join("")}</select></div>
+    </div>
+    <div class="field"><label for="ai-cod">Código *</label><input id="ai-cod" maxlength="40" value="${esc(i.codigo || "")}" autocomplete="off" autocapitalize="characters" spellcheck="false"><div id="ai-cod-aviso" class="al-aviso-cod" role="status"></div></div>
+    <div class="field"><label for="ai-desc">Descrição</label><input id="ai-desc" maxlength="200" value="${esc(i.descricao || "")}"></div>
+    <div class="grade2">
+      <div class="field"><label for="ai-linha">Linha</label><input id="ai-linha" maxlength="80" list="ai-linhas" value="${esc(i.linha || "")}"><datalist id="ai-linhas"></datalist></div>
+      <div class="field" id="ai-peso-c"><label for="ai-peso">Peso (kg/m)</label><input id="ai-peso" inputmode="decimal" placeholder="0,315" value="${esc(i.peso_kg_m == null ? "" : alNum(i.peso_kg_m))}"></div>
+    </div>
+    <div class="grade3">
+      <div class="field"><label for="ai-med">Medida</label><input id="ai-med" maxlength="60" placeholder="17,1x10,9 mm" value="${esc(i.medida || "")}"></div>
+      <div class="field"><label for="ai-mm">Medidas (mm)</label><input id="ai-mm" maxlength="120" value="${esc(i.medidas_mm || "")}"></div>
+      <div class="field"><label for="ai-pol">Polegadas</label><input id="ai-pol" maxlength="120" value="${esc(i.polegadas || "")}"></div>
+    </div>
+    <div id="ai-campos">${alCamposTipoHtml(tipoSel, i.campos)}</div>
+    <div class="grade2"><div class="field"><label for="ai-sit">Situação</label><select id="ai-sit">${sits.map(s => opt(s[0], s[1], i.situacao)).join("")}</select></div></div>
+    <div class="field"><label for="ai-obs">Observação</label><textarea id="ai-obs" rows="2" maxlength="1000">${esc(i.observacao || "")}</textarea></div>
+    <div class="erro-campo" id="ai-erro" role="alert"></div></form>`, true);
+  const ler = () => {
+    const campos = {}; $$("[data-ai-campo]").forEach(x => { if (x.value.trim()) campos[x.dataset.aiCampo] = x.value.trim(); });
+    const d = $("#ai-dono").value;
+    return { fornecedor_id: d.startsWith("f:") ? d.slice(2) : null, catalogo_id: d.startsWith("c:") ? d.slice(2) : null, tipo_id: $("#ai-tipo").value, codigo: $("#ai-cod").value,
+      descricao: $("#ai-desc").value, linha: $("#ai-linha").value, peso_kg_m: $("#ai-peso").value, medida: $("#ai-med").value, medidas_mm: $("#ai-mm").value,
+      polegadas: $("#ai-pol").value, campos, situacao: $("#ai-sit").value, observacao: $("#ai-obs").value };
+  };
+  const atualizarDono = () => {
+    const d = $("#ai-dono").value, linhas = [...new Set(AL.itens.filter(x => d && alDono(x) === d && x.linha).map(x => x.linha))].sort();
+    $("#ai-linhas").innerHTML = linhas.map(l => `<option value="${esc(l)}">`).join("");
+    alAvisoCodigo(i.id);
+  };
+  const atualizarTipo = () => {
+    const t = AL.tipoPor.get($("#ai-tipo").value), vals = {}; $$("[data-ai-campo]").forEach(x => { vals[x.dataset.aiCampo] = x.value; });
+    $("#ai-campos").innerHTML = alCamposTipoHtml($("#ai-tipo").value, { ...(i.campos || {}), ...vals });
+    $("#ai-peso-c").hidden = !(t && t.usa_peso) && !$("#ai-peso").value.trim();
+  };
+  $("#ai-dono").onchange = atualizarDono; $("#ai-tipo").onchange = atualizarTipo;
+  $("#ai-cod").oninput = () => alAvisoCodigo(i.id);
+  atualizarDono(); atualizarTipo();
+  AL.fi = { inicial: JSON.stringify(ler()), ler };
+  (novo && !i.codigo ? $("#ai-cod") : $("#ai-desc")).focus();
+  $("#al-f-item").onsubmit = async ev => {
+    ev.preventDefault();
+    const d = ler(), er = $("#ai-erro"); er.textContent = "";
+    if (!d.fornecedor_id && !d.catalogo_id) { er.textContent = "Escolha o fornecedor ou o catálogo."; return; }
+    if (!alB(d.codigo)) { er.textContent = "Informe o código do item."; $("#ai-cod").focus(); return; }
+    if (alAvisoCodigo(i.id) === "bloqueia") { er.textContent = "Este código já existe neste fornecedor."; $("#ai-cod").focus(); return; }
+    const b = $('#al-f-item button[type="submit"]'); b.disabled = true;
+    try {
+      const id = await Api.rpc("alm_salvar_item", { p_id: novo ? null : i.id, p_dados: d, p_versao: novo ? null : i.versao });
+      await alRecarregarItem(id); AL.fi = null; fechar(); aviso(novo ? "Item cadastrado." : "Item salvo.");
+      AL.aba = "consulta"; salvarAl();
+      if (alItemParam() === id) render(); else location.hash = "#/almoxarifado?item=" + id;
+    } catch (e) { er.textContent = msgAl(e); b.disabled = false; }
+  };
+}
+function alAvisoCodigo(idAtual) {
+  const el = $("#ai-cod-aviso"); if (!el) return "";
+  const d = $("#ai-dono").value, cod = $("#ai-cod").value, b = alB(cod), s = alSz(cod);
+  if (!b) { el.innerHTML = ""; el.className = "al-aviso-cod"; return ""; }
+  const outros = AL.itens.filter(x => x.id !== idAtual);
+  const igual = outros.find(x => alDono(x) === d && x.codigo_busca === b);
+  if (igual) { el.className = "al-aviso-cod erro-campo"; el.innerHTML = `Este código já existe neste fornecedor: <button type="button" class="al-link" data-acao="al-fi-ver" data-id="${esc(igual.id)}">${esc(igual.codigo)}</button>.`; return "bloqueia"; }
+  const par = outros.filter(x => alDono(x) === d && x.codigo_sz === s);
+  const fora = outros.filter(x => alDono(x) !== d && x.codigo_busca === b).slice(0, 4);
+  const msgs = [];
+  if (par.length) msgs.push(`Atenção: parecido com ${par.map(x => `<b>${esc(x.codigo)}</b>`).join(", ")} (mesmo código sem os zeros).`);
+  if (fora.length) msgs.push(`Também existe em: ${fora.map(x => esc(alDonoNome(x))).join(", ")}. Depois de salvar, use <b>Vincular › Equivalente</b> se for a mesma peça.`);
+  el.className = "al-aviso-cod" + (par.length ? " al-atencao" : " muted"); el.innerHTML = msgs.join(" ");
+  return msgs.length ? "aviso" : "";
+}
+
+/* ---------- vincular ---------- */
+function alVincular(itemId) {
+  const i = AL.porId.get(itemId); if (!i) return;
+  const st = { alvo: null };
+  abrir(`<form id="al-f-vinc" novalidate><div class="barra-cartao"><h2>Vincular ${esc(i.codigo)}</h2><div class="acoes"><button type="button" id="av-nao">Cancelar</button><button type="submit" class="primary">Salvar vínculo</button></div></div>
+    <div class="field"><label for="av-tipo">Tipo do vínculo</label><select id="av-tipo">
+      ${opt("equivalente", "Equivalente — o mesmo perfil em outro fornecedor", "equivalente")}${opt("substituto", `Substituto — ${i.codigo} pode ser substituído pelo outro`, "")}
+      ${opt("referencia", "Referência — código de outro catálogo, técnico, SmartPAV ou interno", "")}${opt("usado_com", "Usado com — peças que trabalham juntas", "")}</select></div>
+    <div class="field"><span class="al-rot">Outro item</span><div class="checks"><label class="inline"><input type="radio" name="av-modo" value="item" checked> Item cadastrado</label><label class="inline"><input type="radio" name="av-modo" value="ext"> Código digitado (não cadastrado)</label></div></div>
+    <div id="av-item"><div class="field"><label for="av-q">Buscar o outro item (qualquer fornecedor)</label><input id="av-q" type="search" autocomplete="off" autocapitalize="characters" placeholder="Código ou descrição"></div><div id="av-escolhido"></div><div id="av-res" class="al-vres-lista"></div></div>
+    <div id="av-ext" hidden><div class="grade2"><div class="field"><label for="av-rf">Fornecedor ou catálogo</label><input id="av-rf" maxlength="80" list="av-rfs" placeholder="Ex.: Suprema, SmartPAV, Interno"><datalist id="av-rfs">${[...new Set(["Interno", "SmartPAV", ...AL.forn.map(f => f.nome), ...AL.cats.map(c => c.nome)])].map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>
+      <div class="field"><label for="av-rc">Código *</label><input id="av-rc" maxlength="40" autocapitalize="characters" autocomplete="off"></div></div></div>
+    <div class="field"><label for="av-obs">Observação</label><input id="av-obs" maxlength="300" placeholder="Ex.: precisa usinar"></div>
+    <div class="erro-campo" id="av-erro" role="alert"></div></form>`, true);
+  const desenhar = () => {
+    const q = $("#av-q").value;
+    if (!q.trim()) { $("#av-res").innerHTML = `<p class="muted">Digite para buscar.</p>`; return; }
+    const r = alBuscar(AL.itens.filter(x => x.id !== itemId), q).slice(0, 30);
+    $("#av-res").innerHTML = r.length ? r.map(({ i: x }) => `<button type="button" class="al-res" data-av="${esc(x.id)}">${alThumb(x)}<span class="al-rt"><b>${esc(x.codigo)}</b><span class="m">${esc([alDonoNome(x), x.descricao].filter(Boolean).join(" · "))}</span></span><span class="al-rp">${esc(alPeso(x.peso_kg_m))}</span></button>`).join("") : `<p class="muted">Nada encontrado. Use “Código digitado” se o item não está cadastrado.</p>`;
+    alObservar();
+  };
+  $("#av-q").oninput = desenhar;
+  $("#av-res").onclick = ev => { const b = ev.target.closest("[data-av]"); if (!b) return; st.alvo = b.dataset.av; const x = AL.porId.get(st.alvo); $("#av-escolhido").innerHTML = `<div class="vd-escolhido">${alThumb(x)}<span style="flex:1"><b>${esc(x.codigo)}</b> · ${esc(alDonoNome(x))}</span><button type="button" class="small" id="av-trocar">Trocar</button></div>`; $("#av-res").innerHTML = ""; $("#av-q").closest(".field").hidden = true; $("#av-trocar").onclick = () => { st.alvo = null; $("#av-escolhido").innerHTML = ""; $("#av-q").closest(".field").hidden = false; $("#av-q").focus(); desenhar(); }; alObservar(); };
+  $$('[name="av-modo"]').forEach(r => { r.onchange = () => { const ext = $('[name="av-modo"]:checked').value === "ext"; $("#av-item").hidden = ext; $("#av-ext").hidden = !ext; (ext ? $("#av-rc") : $("#av-q")).focus(); }; });
+  $("#av-nao").onclick = fechar;
+  desenhar(); $("#av-q").focus();
+  $("#al-f-vinc").onsubmit = async ev => {
+    ev.preventDefault();
+    const ext = $('[name="av-modo"]:checked').value === "ext", er = $("#av-erro"); er.textContent = "";
+    if (!ext && !st.alvo) { er.textContent = "Escolha o outro item na lista."; return; }
+    if (ext && !alB($("#av-rc").value)) { er.textContent = "Digite o código de referência."; $("#av-rc").focus(); return; }
+    const b = $('#al-f-vinc button[type="submit"]'); b.disabled = true;
+    try {
+      await Api.rpc("alm_salvar_vinculo", { p_item_a: itemId, p_tipo: $("#av-tipo").value, p_item_b: ext ? null : st.alvo, p_ref_fornecedor: ext ? $("#av-rf").value.trim() || null : null, p_ref_codigo: ext ? $("#av-rc").value.trim() : null, p_obs: $("#av-obs").value.trim() || null });
+      await alRecarregar("vincs"); fechar(); aviso("Vínculo salvo."); render();
+    } catch (e) { er.textContent = msgAl(e); b.disabled = false; }
+  };
+}
+async function alRevisar(ids, sit) {
+  try { const n = await Api.rpc("alm_revisar_vinculos", { p_ids: ids, p_situacao: sit }); await alRecarregar("vincs"); ids.forEach(id => AL.revSel.delete(id)); aviso(sit === "confirmado" ? `${pl(n, "vínculo confirmado", "vínculos confirmados")}.` : `${pl(n, "vínculo descartado", "vínculos descartados")}.`); render(); }
+  catch (e) { alErro(e); }
+}
+
+/* ---------- aba Vínculos a revisar ---------- */
+function alAbaRevisar() {
+  const sug = AL.vincs.filter(v => v.situacao === "sugerido");
+  const tipos = [...new Set(sug.map(v => v.tipo))];
+  if (AL.revTipo && !tipos.includes(AL.revTipo)) AL.revTipo = "";
+  const lista = sug.filter(v => !AL.revTipo || v.tipo === AL.revTipo);
+  AL.revSel = new Set([...AL.revSel].filter(id => lista.some(v => v.id === id)));
+  const seg = `<div class="panel ag-barra"><div class="seg" role="group" aria-label="Tipo do vínculo">${[["", `Todos (${sug.length})`], ...tipos.map(t => [t, `${AL_VT[t]} (${sug.filter(v => v.tipo === t).length})`])].map(x => `<button type="button" aria-pressed="${AL.revTipo === x[0]}" data-acao="al-rev-tipo" data-valor="${esc(x[0])}">${esc(x[1])}</button>`).join("")}</div></div>`;
+  if (!lista.length) return seg + `<div class="panel vazio">Nenhum vínculo esperando revisão.</div>`;
+  const it = id => { const x = AL.porId.get(id); return x ? `<button type="button" class="al-vlink" data-acao="al-abrir" data-id="${esc(x.id)}">${alThumb(x)}<span><b>${esc(x.codigo)}</b><span class="m">${esc(x.descricao || x.linha || alDonoNome(x))}</span></span></button>` : "—"; };
+  const linhas = lista.slice(0, 300).map(v => `<tr><td><input type="checkbox" data-al-rev="${esc(v.id)}"${AL.revSel.has(v.id) ? " checked" : ""} aria-label="Escolher"></td><td>${it(v.item_a)}</td><td><span class="tag">${esc(AL_VT[v.tipo])}</span></td>
+    <td>${v.item_b ? it(v.item_b) : `<b>${esc(v.ref_codigo)}</b>${v.ref_fornecedor ? ` <span class="muted">${esc(v.ref_fornecedor)}</span>` : ""}`}</td><td class="muted" style="font-size:.85rem">${esc(v.observacao || "")}</td>
+    <td class="vd-acao"><div class="vd-bts"><button type="button" class="small" data-acao="al-v-confirmar" data-id="${esc(v.id)}">Confirmar</button><button type="button" class="small danger" data-acao="al-v-descartar" data-id="${esc(v.id)}">Descartar</button></div></td></tr>`).join("");
+  return seg + `<div class="barra-lote"><span id="al-rev-n">${AL.revSel.size} selecionado(s)</span><button type="button" class="small" data-acao="al-rev-lote" data-valor="confirmado" ${AL.revSel.size ? "" : "disabled"}>Confirmar selecionados</button><button type="button" class="small danger" data-acao="al-rev-lote" data-valor="descartado" ${AL.revSel.size ? "" : "disabled"}>Descartar selecionados</button></div>
+    <div class="panel tabela al-rev"><p class="muted" style="margin:.2rem 0 .6rem">Vínculos tirados do catálogo (ex.: códigos citados nos desenhos de montagem). Confira pelo desenho antes de confirmar.${lista.length > 300 ? ` Mostrando 300 de ${lista.length}.` : ""}</p>
+    <table><thead><tr><th><input type="checkbox" data-al-rev-todos aria-label="Escolher todos"${AL.revSel.size && AL.revSel.size === Math.min(300, lista.length) ? " checked" : ""}></th><th>Item</th><th>Vínculo</th><th>Com</th><th>Observação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+}
+function alBarraRev() {
+  const n = AL.revSel.size, s = $("#al-rev-n"); if (s) s.textContent = `${n} selecionado(s)`;
+  $$('[data-acao="al-rev-lote"]').forEach(b => { b.disabled = !n; });
+}
+
+/* ---------- aba Cadastros ---------- */
+function alAbaCadastros() {
+  const adm = admin();
+  const nItens = k => AL.itens.filter(i => alDono(i) === k).length;
+  const fRows = AL.forn.map(f => `<tr${f.ativo ? "" : ` style="opacity:.6"`}><td><b>${esc(f.nome)}</b>${f.contato ? `<span class="muted" style="display:block;font-size:.85rem">${esc(f.contato)}</span>` : ""}</td><td>${esc((f.tipos || []).map(alTipoNome).filter(Boolean).join(", ") || "—")}</td><td class="n">${nItens("f:" + f.id)}</td><td>${f.ativo ? "Ativo" : "Inativo"}</td><td class="vd-acao"><button type="button" class="small" data-acao="al-forn-editar" data-id="${esc(f.id)}">Editar</button></td></tr>`).join("");
+  const tRows = AL.tipos.map(t => `<tr${t.ativo ? "" : ` style="opacity:.6"`}><td><b>${esc(t.nome)}</b></td><td>${esc([t.usa_peso ? "Peso (kg/m)" : "", ...(t.campos || []).map(c => c.rotulo)].filter(Boolean).join(", ") || "—")}</td><td class="n">${AL.itens.filter(i => i.tipo_id === t.id).length}</td><td class="n">${t.ordem}</td><td>${t.ativo ? "Ativo" : "Inativo"}</td><td class="vd-acao"><button type="button" class="small" data-acao="al-tipo-editar" data-id="${esc(t.id)}">Editar</button></td></tr>`).join("");
+  const cRows = AL.cats.map(c => { const f = c.fornecedor_id ? AL.fornPor.get(c.fornecedor_id) : null; const n = AL.itens.filter(i => i.catalogo_id === c.id).length;
+    return `<tr${c.ativo ? "" : ` style="opacity:.6"`}><td>${f ? esc(f.nome) : `<span class="tag t-pagar">referência</span>`}</td><td><b>${esc(c.nome)}</b>${c.edicao ? ` <span class="muted">${esc(c.edicao)}</span>` : ""}</td><td class="n">${n}</td><td>${c.importado_em ? esc(horaBR(c.importado_em)) : "—"}</td><td>${c.pdf_caminho ? "Sim" : "—"}</td><td class="vd-acao">${adm ? `<button type="button" class="small" data-acao="al-cat-editar" data-id="${esc(c.id)}">Editar</button>` : ""}</td></tr>`; }).join("");
+  return `<div class="panel"><div class="al-cadcab"><h2>Fornecedores</h2><button type="button" class="small primary" data-acao="al-forn-novo">Novo fornecedor</button></div>
+      ${AL.forn.length ? `<div class="tabela"><table><thead><tr><th>Nome</th><th>Tipos</th><th class="n">Itens</th><th>Situação</th><th></th></tr></thead><tbody>${fRows}</tbody></table></div>` : `<p class="muted">Nenhum fornecedor ainda.</p>`}</div>
+    <div class="panel"><div class="al-cadcab"><h2>Tipos de item</h2><button type="button" class="small primary" data-acao="al-tipo-novo">Novo tipo</button></div>
+      <div class="tabela"><table><thead><tr><th>Tipo</th><th>Campos próprios</th><th class="n">Itens</th><th class="n">Ordem</th><th>Situação</th><th></th></tr></thead><tbody>${tRows}</tbody></table></div></div>
+    <div class="panel"><div class="al-cadcab"><h2>Catálogos</h2>${adm ? `<span class="vd-bts" style="flex-direction:row;width:auto"><button type="button" class="small" data-acao="al-cat-novo-ref">Novo catálogo de referência</button><button type="button" class="small primary" data-acao="al-importar">Importar catálogo</button></span>` : ""}</div>
+      ${AL.cats.length ? `<div class="tabela"><table><thead><tr><th>Fornecedor</th><th>Catálogo</th><th class="n">Itens</th><th>Importado em</th><th>PDF</th><th></th></tr></thead><tbody>${cRows}</tbody></table></div>` : `<p class="muted">Nenhum catálogo ainda.${adm ? " Use <b>Importar catálogo</b> e escolha a pasta do cadastro (ex.: Cadastro_DECAMP_MinasG)." : " O administrador importa os catálogos."}</p>`}</div>`;
+}
+function alFormFornecedor(f) {
+  const novo = !f, x = f || { ativo: true, ordem: 100, tipos: [] };
+  abrir2(`<form id="al-f-forn" novalidate><h2>${novo ? "Novo fornecedor" : "Editar fornecedor"}</h2>
+    <div class="field"><label for="ff-nome">Nome *</label><input id="ff-nome" maxlength="80" value="${esc(x.nome || "")}"></div>
+    <div class="field"><span class="al-rot">Tipos que fornece</span><div class="checks">${AL.tipos.filter(t => t.ativo || (x.tipos || []).includes(t.id)).map(t => `<label class="inline"><input type="checkbox" data-ff-tipo="${esc(t.id)}"${(x.tipos || []).includes(t.id) ? " checked" : ""}> ${esc(t.nome)}</label>`).join("")}</div></div>
+    <div class="field"><label for="ff-cont">Contato</label><input id="ff-cont" maxlength="300" value="${esc(x.contato || "")}" placeholder="Vendedor, telefone, e-mail"></div>
+    <div class="field"><label for="ff-obs">Observação</label><textarea id="ff-obs" rows="2" maxlength="1000">${esc(x.observacao || "")}</textarea></div>
+    <div class="grade2"><div class="field"><label for="ff-ord">Ordem na lista</label><input id="ff-ord" type="number" min="0" max="9999" value="${esc(x.ordem)}"></div><div class="field"><label class="inline" style="margin-top:1.8rem"><input type="checkbox" id="ff-ativo"${x.ativo ? " checked" : ""}> Ativo</label></div></div>
+    <div class="erro-campo" id="ff-erro" role="alert"></div>
+    <div class="rodape-dialogo"><button type="button" id="ff-nao">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form>`);
+  $("#ff-nome").focus(); $("#ff-nao").onclick = fechar2;
+  $("#al-f-forn").onsubmit = async ev => {
+    ev.preventDefault();
+    const nome = $("#ff-nome").value.trim(); if (nome.length < 2) { $("#ff-erro").textContent = "Escreva o nome do fornecedor."; return; }
+    const d = { nome, tipos: $$("[data-ff-tipo]").filter(c => c.checked).map(c => c.dataset.ffTipo), contato: $("#ff-cont").value, observacao: $("#ff-obs").value, ordem: $("#ff-ord").value || 100, ativo: $("#ff-ativo").checked };
+    try { await Api.rpc("alm_salvar_fornecedor", { p_id: novo ? null : x.id, p_dados: d, p_versao: novo ? null : x.versao }); await alRecarregar("forn"); fechar2(); aviso("Fornecedor salvo."); render(); }
+    catch (e) { $("#ff-erro").textContent = msgAl(e); }
+  };
+}
+function alFormTipo(t) {
+  const novo = !t, x = t || { ativo: true, ordem: 100, usa_peso: false, campos: [] };
+  const st = { campos: (x.campos || []).map(c => ({ ...c })) };
+  const linhas = () => st.campos.map((c, k) => `<div class="al-campo-lin"><input data-ft-c="${k}" maxlength="40" value="${esc(c.rotulo)}" aria-label="Nome do campo ${k + 1}" placeholder="Ex.: Espessura (mm)"><button type="button" class="small danger" data-ft-tirar="${k}" aria-label="Tirar o campo ${k + 1}">Tirar</button></div>`).join("");
+  abrir2(`<form id="al-f-tipo" novalidate><h2>${novo ? "Novo tipo de item" : "Editar tipo"}</h2>
+    <div class="field"><label for="ft-nome">Nome *</label><input id="ft-nome" maxlength="40" value="${esc(x.nome || "")}" placeholder="Ex.: Vidros"></div>
+    <div class="field"><label class="inline"><input type="checkbox" id="ft-peso"${x.usa_peso ? " checked" : ""}> Mostra peso (kg/m)</label></div>
+    <div class="field"><span class="al-rot">Campos próprios do tipo</span><div id="ft-campos">${linhas()}</div><button type="button" class="small" id="ft-add">+ Campo</button></div>
+    <div class="grade2"><div class="field"><label for="ft-ord">Ordem</label><input id="ft-ord" type="number" min="0" max="9999" value="${esc(x.ordem)}"></div><div class="field"><label class="inline" style="margin-top:1.8rem"><input type="checkbox" id="ft-ativo"${x.ativo ? " checked" : ""}> Ativo</label></div></div>
+    <div class="erro-campo" id="ft-erro" role="alert"></div>
+    <div class="rodape-dialogo"><button type="button" id="ft-nao">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form>`);
+  const ler = () => $$("[data-ft-c]").forEach(inp => { st.campos[Number(inp.dataset.ftC)].rotulo = inp.value; });
+  const redesenhar = () => { $("#ft-campos").innerHTML = linhas(); };
+  $("#ft-add").onclick = () => { ler(); if (st.campos.length >= 12) { $("#ft-erro").textContent = "No máximo 12 campos."; return; } st.campos.push({ rotulo: "" }); redesenhar(); const l = $$("[data-ft-c]"); l[l.length - 1].focus(); };
+  $("#ft-campos").onclick = ev => { const b = ev.target.closest("[data-ft-tirar]"); if (!b) return; ler(); st.campos.splice(Number(b.dataset.ftTirar), 1); redesenhar(); };
+  $("#ft-nome").focus(); $("#ft-nao").onclick = fechar2;
+  $("#al-f-tipo").onsubmit = async ev => {
+    ev.preventDefault(); ler();
+    const nome = $("#ft-nome").value.trim(); if (nome.length < 2) { $("#ft-erro").textContent = "Escreva o nome do tipo."; return; }
+    try { await Api.rpc("alm_salvar_tipo", { p_id: novo ? null : x.id, p_nome: nome, p_usa_peso: $("#ft-peso").checked, p_campos: st.campos.filter(c => c.rotulo.trim()), p_ordem: Number($("#ft-ord").value) || 100, p_ativo: $("#ft-ativo").checked, p_versao: novo ? null : x.versao }); await alRecarregar("tipos"); fechar2(); aviso("Tipo salvo."); render(); }
+    catch (e) { $("#ft-erro").textContent = msgAl(e); }
+  };
+}
+function alFormCatalogo(c) {
+  const novo = !c, x = c || { natureza: "referencia", ativo: true, pagina_offset: 0 };
+  const f = x.fornecedor_id ? AL.fornPor.get(x.fornecedor_id) : null;
+  abrir2(`<form id="al-f-cat" novalidate><h2>${novo ? "Novo catálogo de referência" : "Editar catálogo"}</h2>
+    <p class="muted">${x.natureza === "referencia" ? "Catálogo técnico de referência (ex.: Suprema): não é fornecedor. Serve para ligar os códigos dos fornecedores ao código técnico." : `Catálogo do fornecedor <b>${esc(f ? f.nome : "")}</b>.`}</p>
+    <div class="grade2"><div class="field"><label for="fc-nome">Nome *</label><input id="fc-nome" maxlength="120" value="${esc(x.nome || "")}"></div><div class="field"><label for="fc-ed">Edição</label><input id="fc-ed" maxlength="40" value="${esc(x.edicao || "")}" placeholder="Ex.: dez/2026"></div></div>
+    <div class="field"><label for="fc-obs">Observação</label><textarea id="fc-obs" rows="2" maxlength="1000">${esc(x.observacao || "")}</textarea></div>
+    ${novo ? "" : `<div class="field"><label for="fc-pdf">PDF do catálogo (até 50 MB)</label><input id="fc-pdf" type="file" accept="application/pdf"><div class="muted" style="font-size:.85rem">${x.pdf_caminho ? "Já tem PDF. Escolha outro só para trocar." : "Sem PDF: o botão “Ver no catálogo” não aparece."}</div></div>
+    <div class="field"><label for="fc-off">Deslocamento de páginas</label><input id="fc-off" type="number" min="-500" max="500" value="${esc(x.pagina_offset || 0)}"><div class="muted" style="font-size:.85rem">Quantas páginas somar ao número impresso para chegar à página do PDF (ex.: a página impressa 18 é a 20ª do PDF: digite 2).</div></div>`}
+    <div class="field"><label class="inline"><input type="checkbox" id="fc-ativo"${x.ativo ? " checked" : ""}> Ativo</label></div>
+    <div class="erro-campo" id="fc-erro" role="alert"></div>
+    <div class="rodape-dialogo"><button type="button" id="fc-nao">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form>`);
+  $("#fc-nome").focus(); $("#fc-nao").onclick = fechar2;
+  $("#al-f-cat").onsubmit = async ev => {
+    ev.preventDefault();
+    const er = $("#fc-erro"), b = $('#al-f-cat button[type="submit"]'); er.textContent = "";
+    const nome = $("#fc-nome").value.trim(); if (nome.length < 2) { er.textContent = "Escreva o nome do catálogo."; return; }
+    let pdf = x.pdf_caminho || null;
+    const arq = $("#fc-pdf") && $("#fc-pdf").files[0];
+    if (arq && arq.size > 50 * 1048576) { er.textContent = `O PDF tem ${tamanhoTxt(arq.size)}; o limite é 50 MB.`; return; }
+    b.disabled = true;
+    try {
+      if (arq) { b.textContent = "Enviando o PDF…"; pdf = `${x.pasta}/catalogo-${Date.now()}.pdf`; await Api.bin(`/storage/v1/object/almox-imagens/${caminhoStorage(pdf)}`, { metodo: "POST", corpo: arq, tipo: "application/pdf" }); }
+      await Api.rpc("alm_salvar_catalogo", { p_id: novo ? null : x.id, p_dados: { natureza: x.natureza, fornecedor_id: x.fornecedor_id || null, nome, edicao: $("#fc-ed").value, observacao: $("#fc-obs").value, ativo: $("#fc-ativo").checked, pdf_caminho: pdf, pagina_offset: $("#fc-off") ? Number($("#fc-off").value) || 0 : 0 } });
+      await alRecarregar("cats"); fechar2(); aviso("Catálogo salvo."); render();
+    } catch (e) { er.textContent = msgAl(e); b.disabled = false; b.textContent = "Salvar"; }
+  };
+}
+async function alVerCatalogo(itemId) {
+  const i = AL.porId.get(itemId), c = i && AL.catPor.get(i.catalogo_id); if (!c || !c.pdf_caminho) return;
+  const w = window.open("", "_blank");
+  try {
+    const url = await Api.assinar("almox-imagens", c.pdf_caminho, 3600), pg = alPagina(i, c), fim = url + (pg ? "#page=" + pg : "");
+    if (w) w.location.href = fim; else location.href = fim;
+  } catch (e) { if (w) w.close(); alErro(e); }
+}
+async function alBaixarImagens() {
+  const lista = alListaBase().filter(i => i.situacao !== "inativo"), caminhos = lista.flatMap(i => alImgsDe(i.id).map(m => m.caminho));
+  if (!caminhos.length) { aviso("Nenhuma imagem para guardar."); return; }
+  if (!(await confirmar(`Guardar ${pl(caminhos.length, "imagem", "imagens")} neste aparelho? As que já estão guardadas não são baixadas de novo. O aplicativo continua precisando de internet para abrir.`, "Guardar imagens", false))) return;
+  let feitas = 0, falhas = 0; const b = $('[data-acao="al-baixar-imgs"]');
+  await Promise.all(caminhos.map(c => alImgUrl(c).then(() => { feitas++; }, () => { falhas++; }).finally(() => { if (b) b.textContent = `guardando… ${feitas + falhas}/${caminhos.length}`; })));
+  if (b) b.textContent = "guardar imagens no aparelho";
+  aviso(falhas ? `${feitas} guardadas, ${falhas} com erro.` : `${pl(feitas, "imagem guardada", "imagens guardadas")} neste aparelho.`, falhas ? "erro" : undefined);
+}
+
+/* ---------- importar catálogo (administrador) ---------- */
+function alCsv(txt) {
+  const linhas = [], s = String(txt).replace(/^\uFEFF/, ""); let campo = "", lin = [], aspas = false;
+  for (let k = 0; k < s.length; k++) {
+    const ch = s[k];
+    if (aspas) { if (ch === '"') { if (s[k + 1] === '"') { campo += '"'; k++; } else aspas = false; } else campo += ch; }
+    else if (ch === '"') aspas = true;
+    else if (ch === ";") { lin.push(campo); campo = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && s[k + 1] === "\n") k++; lin.push(campo); campo = ""; if (lin.some(x => x !== "")) linhas.push(lin); lin = []; }
+    else campo += ch;
+  }
+  lin.push(campo); if (lin.some(x => x !== "")) linhas.push(lin);
+  const cab = (linhas.shift() || []).map(x => x.trim());
+  return linhas.map(l => Object.fromEntries(cab.map((c, k) => [c, (l[k] || "").trim()])));
+}
+const alMime = n => ({ webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png" })[extDe(n)] || "";
+function alImportar() {
+  AL.imp = { dados: null, imagens: new Map(), vinc: [], rodando: false };
+  abrir(`<div class="barra-cartao"><h2>Importar catálogo</h2><div class="acoes"><button type="button" data-acao="al-imp-fechar">Fechar</button></div></div>
+    <p>Escolha a pasta do cadastro (ex.: <b>Cadastro_DECAMP_MinasG</b>). Ela precisa ter o arquivo <b>itens_….json</b>, a pasta <b>imagens</b> e, se houver, o <b>vinculos_….csv</b>.</p>
+    <div class="field"><label for="al-imp-pasta">Pasta do cadastro</label><input type="file" id="al-imp-pasta" webkitdirectory directory multiple></div>
+    <details><summary class="muted">Ou escolha os arquivos (o .json, o .csv e todas as imagens)</summary><div class="field" style="margin-top:.5rem"><input type="file" id="al-imp-arqs" multiple accept=".json,.csv,image/webp,image/jpeg,image/png"></div></details>
+    <div id="al-imp-resumo"></div>`, true);
+  dlg.oncancel = ev => { if (AL.imp && AL.imp.rodando) ev.preventDefault(); };
+}
+async function alImpLer(files) {
+  const imp = AL.imp; imp.dados = null; imp.imagens = new Map(); imp.vinc = []; const avisos = [];
+  for (const f of files) {
+    const n = f.name.toLowerCase(), rel = (f.webkitRelativePath || f.name).toLowerCase();
+    if (n.endsWith(".json")) { try { const d = JSON.parse(await f.text()); if (Array.isArray(d.itens)) imp.dados = d; } catch (e) { avisos.push(`${f.name}: não é um JSON válido.`); } }
+    else if (n.endsWith(".csv") && n.includes("vinculo")) imp.vinc = alCsv(await f.text());
+    else if (alMime(n) && !rel.includes("/scripts/")) imp.imagens.set(f.name, f);
+  }
+  const r = $("#al-imp-resumo");
+  if (!imp.dados) { r.innerHTML = `<div class="banner"><span>Não achei o arquivo de itens (.json com a lista "itens"). ${esc(avisos.join(" "))}</span></div>`; return; }
+  const d = imp.dados, fo = d.fornecedor || {}, its = d.itens;
+  const ref = its.flatMap(i => (i.imagens || []).map(m => m.arquivo)), achadas = ref.filter(a => imp.imagens.has(a)), falta = ref.filter(a => !imp.imagens.has(a));
+  const nat = d.natureza === "referencia" || fo.natureza === "referencia" ? "referencia" : "fornecedor";
+  const tipos = [...new Set(its.map(i => i.tipo).filter(Boolean))];
+  r.innerHTML = `<div class="panel" style="margin-top:.6rem">
+    <div class="grade2"><div class="field"><label for="ai-fnome">Fornecedor</label><input id="ai-fnome" maxlength="80" value="${esc(fo.nome || "")}"></div>
+      <div class="field"><span class="al-rot">É catálogo de</span><div class="checks"><label class="inline"><input type="radio" name="ai-nat" value="fornecedor"${nat === "fornecedor" ? " checked" : ""}> Fornecedor</label><label class="inline"><input type="radio" name="ai-nat" value="referencia"${nat === "referencia" ? " checked" : ""}> Referência técnica</label></div></div></div>
+    <div class="grade2"><div class="field"><label for="ai-cnome">Catálogo</label><input id="ai-cnome" maxlength="120" value="${esc(fo.catalogo || d.catalogo || "")}"></div><div class="field"><label for="ai-ced">Edição</label><input id="ai-ced" maxlength="40" value="${esc(fo.edicao || d.edicao || "")}"></div></div>
+    <ul class="al-imp-lista"><li><b>${its.length.toLocaleString("pt-BR")}</b> itens${tipos.length ? ` (${esc(tipos.map(t => `${t}: ${its.filter(i => i.tipo === t).length}`).join(", "))})` : ""}</li>
+      <li><b>${achadas.length.toLocaleString("pt-BR")}</b> de ${ref.length.toLocaleString("pt-BR")} imagens encontradas na pasta${falta.length ? ` — <span class="erro-campo">faltam ${falta.length}: ${esc(falta.slice(0, 8).join(", "))}${falta.length > 8 ? "…" : ""}</span>` : ""}</li>
+      <li><b>${imp.vinc.length}</b> vínculos sugeridos${imp.vinc.length ? " (entram como “sugerido” para conferir)" : ""}</li></ul>
+    <p class="muted">Itens que já existem são atualizados, menos os corrigidos no app. Fotos, vínculos e correções dos usuários ficam. Itens que não estão neste arquivo viram “descontinuado”.</p>
+    <div id="al-imp-prog" hidden><progress id="al-imp-bar" max="100" value="0" style="width:100%"></progress><div id="al-imp-etapa" class="muted" role="status"></div></div>
+    <div class="erro-campo" id="al-imp-erro" role="alert"></div>
+    <div class="rodape-dialogo"><button type="button" class="primary" data-acao="al-imp-ir">Importar</button></div></div>`;
+  $("#ai-fnome").disabled = nat === "referencia";
+  $$('[name="ai-nat"]').forEach(x => { x.onchange = () => { $("#ai-fnome").disabled = $('[name="ai-nat"]:checked').value === "referencia"; }; });
+}
+async function alImpRodar() {
+  const imp = AL.imp; if (!imp || !imp.dados || imp.rodando) return;
+  const d = imp.dados, nat = $('[name="ai-nat"]:checked').value, er = $("#al-imp-erro"), bar = $("#al-imp-bar"), etapa = $("#al-imp-etapa"), bt = $('[data-acao="al-imp-ir"]');
+  const forn = { nome: $("#ai-fnome").value.trim(), tipos: (d.fornecedor && d.fornecedor.tipos) || [...new Set(d.itens.map(i => i.tipo).filter(Boolean))], contato: (d.fornecedor || {}).contato, observacao: (d.fornecedor || {}).observacao };
+  const cat = { natureza: nat, nome: $("#ai-cnome").value.trim(), edicao: $("#ai-ced").value.trim() };
+  if (nat === "fornecedor" && forn.nome.length < 2) { er.textContent = "Escreva o nome do fornecedor."; return; }
+  if (cat.nome.length < 2) { er.textContent = "Escreva o nome do catálogo."; return; }
+  imp.rodando = true; bt.disabled = true; er.textContent = ""; $("#al-imp-prog").hidden = false; $$('[data-acao="al-imp-fechar"]').forEach(b => { b.disabled = true; });
+  const passo = (t, v) => { etapa.textContent = t; if (v !== undefined) bar.value = v; };
+  try {
+    passo("Preparando o fornecedor e o catálogo…", 1);
+    const ini = await Api.rpc("alm_importar_inicio", { p_fornecedor: nat === "fornecedor" ? forn : null, p_catalogo: cat });
+    // 1) imagens (as que já estão no servidor são puladas)
+    const nomes = [...new Set(d.itens.flatMap(i => (i.imagens || []).map(m => m.arquivo)))].filter(a => imp.imagens.has(a));
+    const ok = new Set(), falhas = [];
+    let feitas = 0;
+    const enviar = async a => {
+      const f = imp.imagens.get(a);
+      try { await Api.bin(`/storage/v1/object/almox-imagens/${caminhoStorage(ini.pasta + "/" + a)}`, { metodo: "POST", corpo: f, tipo: f.type || alMime(a) }); ok.add(a); }
+      catch (e) { if (e.status === 409 || /already exists|duplicate/i.test(e.message)) ok.add(a); else throw e; }
+    };
+    const fila = nomes.slice();
+    const trabalhador = async () => { for (let a = fila.shift(); a; a = fila.shift()) { try { await enviar(a); } catch (e) { falhas.push(a); } feitas++; if (feitas % 10 === 0 || feitas === nomes.length) passo(`Enviando imagens: ${feitas} de ${nomes.length}`, 2 + Math.round(feitas / Math.max(1, nomes.length) * 70)); } };
+    await Promise.all([1, 2, 3, 4].map(trabalhador));
+    for (const a of falhas.splice(0)) { try { await enviar(a); } catch (e) { falhas.push(a); } }
+    if (falhas.length) throw new Error(`${falhas.length} imagens não foram enviadas (ex.: ${falhas.slice(0, 3).join(", ")}). Verifique a internet e clique em Importar de novo: as já enviadas são puladas.`);
+    // 2) itens, em partes
+    const itens = d.itens.map(i => ({ codigo: i.codigo, tipo: i.tipo, linha: i.linha, descricao: i.descricao, medida: i.medida, peso_kg_m: i.peso_kg_m, medidas_mm: i.medidas_mm, polegadas: i.polegadas,
+      pagina_indice: i.pagina_indice, paginas: i.paginas, situacao: i.situacao, observacao: i.observacao, codigo_alternativo: i.codigo_alternativo, campos: i.campos,
+      imagens: (i.imagens || []).filter(m => ok.has(m.arquivo)).map(m => ({ arquivo: m.arquivo, ordem: m.ordem, origem: m.origem, pagina_catalogo: m.pagina_catalogo })) }));
+    const soma = { novos: 0, atualizados: 0, preservados: 0, imagens: 0, ignorados: 0 };
+    for (let k = 0; k < itens.length; k += 400) {
+      passo(`Gravando itens: ${Math.min(k + 400, itens.length)} de ${itens.length}`, 73 + Math.round(k / itens.length * 20));
+      const r = await Api.rpc("alm_importar_itens", { p_catalogo: ini.catalogo_id, p_lote: ini.lote, p_itens: itens.slice(k, k + 400) });
+      for (const c in soma) soma[c] += r[c] || 0;
+    }
+    // 3) vínculos sugeridos
+    let rv = { novos: 0, ignorados: 0 };
+    if (imp.vinc.length) { passo("Gravando vínculos sugeridos…", 94); rv = await Api.rpc("alm_importar_vinculos", { p_catalogo: ini.catalogo_id, p_vinculos: imp.vinc }); }
+    // 4) itens que saíram do catálogo
+    passo("Concluindo…", 97);
+    let rf;
+    try { rf = await Api.rpc("alm_importar_fim", { p_catalogo: ini.catalogo_id, p_lote: ini.lote, p_forcar: false }); }
+    catch (e) {
+      if (!/ATENCAO/.test(e.message)) throw e;
+      if (!(await confirmar(e.message.replace(/^ATENCAO: /, "Atenção: ") + " Marcar esses itens como descontinuados mesmo assim?", "Marcar como descontinuados"))) { rf = { descontinuados: 0, recusou: true }; }
+      else rf = await Api.rpc("alm_importar_fim", { p_catalogo: ini.catalogo_id, p_lote: ini.lote, p_forcar: true });
+    }
+    passo("Pronto.", 100);
+    await alCarregar(true);
+    $("#al-imp-resumo").innerHTML = `<div class="panel" style="margin-top:.6rem"><h3>Importação concluída</h3><ul class="al-imp-lista">
+      <li>${soma.novos} itens novos, ${soma.atualizados} atualizados${soma.preservados ? `, ${soma.preservados} com correção do app preservada` : ""}${soma.ignorados ? `, ${soma.ignorados} ignorados (sem código)` : ""}</li>
+      <li>${ok.size} imagens no servidor, ${soma.imagens} ligadas aos itens agora</li><li>${rv.novos} vínculos sugeridos novos${rv.ignorados ? `, ${rv.ignorados} ignorados` : ""}</li>
+      <li>${rf.recusou ? "Nenhum item marcado como descontinuado (você não confirmou)." : `${rf.descontinuados} itens marcados como descontinuados`}</li></ul>
+      <div class="rodape-dialogo"><button type="button" class="primary" data-acao="al-imp-fechar">Fechar</button></div></div>`;
+    aviso("Catálogo importado.");
+  } catch (e) { er.textContent = msgAl(e); bt.disabled = false; }
+  finally { imp.rodando = false; $$('[data-acao="al-imp-fechar"]').forEach(b => { b.disabled = false; }); }
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", async ev => {
+  const el = ev.target.closest('[data-acao^="al-"]'); if (!el) return;
+  const a = el.dataset.acao, id = el.dataset.id;
+  if (a === "al-aba") { AL.aba = el.dataset.valor; salvarAl(); if (alItemParam()) history.replaceState(null, "", "#/almoxarifado"); render(); }
+  else if (a === "al-tipo") { AL.tipo = el.dataset.valor; AL.lim = AL_PASSO; salvarAl(); AL.focar = true; render(); }
+  else if (a === "al-atualizar") { try { await alCarregar(true); await render(); aviso("Atualizado."); } catch (e) { alErro(e); } }
+  else if (a === "al-abrir") { if (dlg.open) { AL.fi = null; fechar(); } AL.aba = "consulta"; salvarAl(); if (alItemParam() === id) render(); else location.hash = "#/almoxarifado?item=" + id; window.scrollTo(0, 0); }
+  else if (a === "al-voltar") { location.hash = "#/almoxarifado"; AL.focar = true; }
+  else if (a === "al-ir-grupo") { const g = document.getElementById("al-g-" + el.dataset.valor); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else if (a === "al-mais") { AL.lim += AL_PASSO; alAtualizarResultados(); }
+  else if (a === "al-sugerir") { AL.busca = el.dataset.valor; const q = $("#al-q"); if (q) q.value = AL.busca; alAtualizarResultados(); }
+  else if (a === "al-todos-forn") { AL.dono = "todos"; salvarAl(); AL.focar = true; render(); }
+  else if (a === "al-img-sel") { AL.imgSel[id] = Number(el.dataset.i); render(); }
+  else if (a === "al-zoom") alZoom(id, Number(el.dataset.i) || 0);
+  else if (a === "al-foto") alFoto(id);
+  else if (a === "al-img-tirar") {
+    const m = AL.imgs.find(x => x.id === id); if (!m) return;
+    if (!(await confirmar(`Tirar esta imagem (${AL_ORG[m.origem].toLowerCase()}) do item? O arquivo fica guardado no servidor.`, "Tirar imagem"))) return;
+    try { await Api.rpc("alm_remover_imagem", { p_id: id }); AL.imgs = AL.imgs.filter(x => x.id !== id); alIndexar(); AL.imgSel[m.item_id] = 0; aviso("Imagem tirada."); render(); } catch (e) { alErro(e); }
+  }
+  else if (a === "al-novo-item") alFormItem(null, null);
+  else if (a === "al-cadastrar-codigo") alFormItem(null, { codigo: AL.busca.trim() });
+  else if (a === "al-editar-item") { const i = AL.porId.get(id); if (i) alFormItem(i); }
+  else if (a === "al-fi-fechar") { if (!AL.fi || AL.fi.inicial === JSON.stringify(AL.fi.ler()) || await confirmar("Fechar sem salvar? O que você digitou será perdido.", "Fechar sem salvar")) { AL.fi = null; fechar(); } }
+  else if (a === "al-fi-ver") { if (await confirmar("Fechar este cadastro e abrir o item que já existe?", "Abrir o item", false)) { AL.fi = null; fechar(); location.hash = "#/almoxarifado?item=" + id; } }
+  else if (a === "al-vincular") alVincular(id);
+  else if (a === "al-v-confirmar") alRevisar([id], "confirmado");
+  else if (a === "al-v-descartar") { const v = AL.vincs.find(x => x.id === id); if (v && v.situacao === "confirmado" && !(await confirmar("Tirar este vínculo? Ele fica registrado como descartado.", "Tirar vínculo"))) return; alRevisar([id], "descartado"); }
+  else if (a === "al-rev-tipo") { AL.revTipo = el.dataset.valor; AL.revSel = new Set(); render(); }
+  else if (a === "al-rev-lote") { const ids = [...AL.revSel], sit = el.dataset.valor; if (!ids.length) return; if (await confirmar(`${sit === "confirmado" ? "Confirmar" : "Descartar"} ${pl(ids.length, "vínculo", "vínculos")}?`, sit === "confirmado" ? "Confirmar" : "Descartar", sit !== "confirmado")) alRevisar(ids, sit); }
+  else if (a === "al-pdf") alVerCatalogo(id);
+  else if (a === "al-baixar-imgs") alBaixarImagens();
+  else if (a === "al-forn-novo") alFormFornecedor(null);
+  else if (a === "al-forn-editar") alFormFornecedor(AL.fornPor.get(id));
+  else if (a === "al-tipo-novo") alFormTipo(null);
+  else if (a === "al-tipo-editar") alFormTipo(AL.tipoPor.get(id));
+  else if (a === "al-cat-novo-ref") alFormCatalogo(null);
+  else if (a === "al-cat-editar") alFormCatalogo(AL.catPor.get(id));
+  else if (a === "al-importar") alImportar();
+  else if (a === "al-imp-ir") alImpRodar();
+  else if (a === "al-imp-fechar") { if (AL.imp && AL.imp.rodando) return; AL.imp = null; fechar(); render(); }
+});
+let alTBusca = null;
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.al === "busca") { AL.busca = t.value; AL.lim = AL_PASSO; clearTimeout(alTBusca); alTBusca = setTimeout(alAtualizarResultados, 120); }
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && ev.target && ev.target.id === "al-q") { ev.preventDefault(); clearTimeout(alTBusca); alAtualizarResultados(); const p = $("#al-res .al-res"); if (p && AL.busca.trim()) p.click(); }
+});
+document.addEventListener("change", async ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.al === "dono") { AL.dono = t.value; AL.lim = AL_PASSO; salvarAl(); alAtualizarResultados(); const q = $("#al-q"); if (q) q.focus(); }
+  else if (t.dataset && t.dataset.alRev) { t.checked ? AL.revSel.add(t.dataset.alRev) : AL.revSel.delete(t.dataset.alRev); alBarraRev(); }
+  else if (t.hasAttribute && t.hasAttribute("data-al-rev-todos")) { $$("[data-al-rev]").forEach(x => { x.checked = t.checked; t.checked ? AL.revSel.add(x.dataset.alRev) : AL.revSel.delete(x.dataset.alRev); }); alBarraRev(); }
+  else if ((t.id === "al-imp-pasta" || t.id === "al-imp-arqs") && t.files.length && AL.imp && !AL.imp.rodando) { const fs = [...t.files]; t.value = ""; $("#al-imp-resumo").innerHTML = `<p class="muted">Lendo ${pl(fs.length, "arquivo", "arquivos")}…</p>`; try { await alImpLer(fs); } catch (e) { $("#al-imp-resumo").innerHTML = `<div class="banner"><span>${esc(e.message)}</span></div>`; } }
+});
+dlg.addEventListener("close", () => { setTimeout(() => { if (!dlg.open) { if (AL.fi) AL.fi = null; dlg.oncancel = null; } }, 0); });
 
 /* ===================== INSTALAÇÃO NO CELULAR (PWA) ===================== */
 let promptInstalar = null;
